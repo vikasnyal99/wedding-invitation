@@ -18,6 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<{ concept: 
 export default async function ConceptPage({ params }: { params: Promise<{ concept: string }> }) {
   const { concept } = await params;
   if (!concepts.includes(concept as Concept)) notFound();
-  if (concept === "storybook" || concept === "lavender") return <NewSample concept={concept} />;
-  return <AnimatedSample concept={concept as "temple" | "garden" | "heirloom"} />;
+  if (concept === "heirloom" || concept === "storybook" || concept === "lavender") return <NewSample concept={concept} />;
+  return <AnimatedSample concept={concept as "temple" | "garden"} />;
 }
