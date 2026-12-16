@@ -14,3 +14,11 @@
 .sample-frame--desktop .sample-frame__copy--heirloom .sample-frame__flourish{font-size:clamp(12px,2.5cqw,30px);margin:1cqw auto}
 .sample-frame--mobile .sample-frame__bottomline{display:none}
 .sample-frame--mobile .sample-frame__copy--garden p{display:none}
+.sample-frame--storybook .sample-frame__art{background-image:url('/images/concepts/storybook.webp')}
+.sample-frame--lavender .sample-frame__art{background-image:url('/images/concepts/lavender-reveal.webp')}
+.sample-frame--storybook .sample-frame__shade,.sample-frame--lavender .sample-frame__shade{background:linear-gradient(180deg,#17131a9c,#21132332 45%,#17131ab8)}
+.sample-frame__copy--new{top:15%;text-shadow:0 3px 18px #241322}
+.sample-frame__copy--new .sample-frame__flourish{font-size:clamp(20px,3vw,40px);margin:1.5vw auto}
+.sample-frame--mobile .sample-frame__copy--new{top:19%}
+.sample-frame--mobile .sample-frame__copy--new .sample-frame__flourish{font-size:24px;margin:12px auto}
+.sample-frame--mobile.sample-frame--storybook .sample-frame__art,.sample-frame--mobile.sample-frame--lavender .sample-frame__art{background-position:center}

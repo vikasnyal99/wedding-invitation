@@ -3,7 +3,7 @@ import "./samples.css";
 
 export const metadata: Metadata = {
   title: "Wedding invitation style samples | Vediho",
-  description: "Three visual directions for the Shikha and Vedant invitation, shown for desktop and mobile.",
+  description: "Five visual directions for the Shikha and Vedant invitation, shown for desktop and mobile.",
 };
 
 const concepts = [
@@ -27,6 +27,20 @@ const concepts = [
     title: "The Heirloom Invitation",
     note: "A tactile card experience with silk, gold foil and an opening seal, inspired by premium printed invitations.",
     motion: "On tap: wax seal opens, ribbon parts, invitation unfolds into the event details.",
+  },
+  {
+    id: "storybook",
+    number: "04",
+    title: "The Storybook",
+    note: "An illustrated Indian palace world unfolding from an open book, with space for your story and celebrations.",
+    motion: "On tap: storybook pages sweep across, then the next chapter appears in layered depth.",
+  },
+  {
+    id: "lavender",
+    number: "05",
+    title: "The Lavender Reveal",
+    note: "A romantic garden invitation with a soft floral reveal, fine details and a more editorial look.",
+    motion: "On tap: silk panels part, flowers drift, and the invitation settles into view.",
   },
 ];
 
@@ -60,6 +74,13 @@ function InvitationFrame({ concept, mobile = false }: { concept: string; mobile?
         <p>With love, we invite you to celebrate with us.</p>
         <span className="sample-frame__cta">BREAK THE SEAL</span>
       </div>}
+      {(concept === "storybook" || concept === "lavender") && <div className="sample-frame__copy sample-frame__copy--new">
+        <span className="sample-frame__eyebrow">{concept === "storybook" ? "AN INVITATION TO OUR STORY" : "WITH LOVE, WE INVITE YOU"}</span>
+        <span className="sample-frame__flourish">{concept === "storybook" ? "❦" : "✧"}</span>
+        <h3>Shikha <em>&</em> Vedant</h3>
+        <p>{concept === "storybook" ? "Every love story begins somewhere." : "A celebration written in the stars."}</p>
+        <span className="sample-frame__cta">{concept === "storybook" ? "OPEN OUR STORY" : "UNTIE THE INVITATION"}</span>
+      </div>}
       <div className="sample-frame__bottomline"><span>AN INVITATION TO REMEMBER</span><span>SCROLL TO DISCOVER ↓</span></div>
     </div>
   );
@@ -71,8 +92,8 @@ export default function SamplesPage() {
       <div className="samples-header__brand">VEDIHO <span>✦</span> INVITATIONS</div>
       <div className="samples-header__content">
         <p className="samples-kicker">VISUAL DIRECTION STUDY · SHIKHA & VEDANT</p>
-        <h1>Three ways to begin<br /><em>a celebration.</em></h1>
-        <p>Compare the three visual directions, then play each short animation sample. Names are illustrative; the complete invitation will follow the direction you choose.</p>
+        <h1>Five ways to begin<br /><em>a celebration.</em></h1>
+        <p>Compare five visual directions, then play each short animation sample. Names are illustrative; the complete invitation will follow the direction you choose.</p>
       </div>
       <nav aria-label="Jump to a style">
         {concepts.map((c) => <a key={c.id} href={`#${c.id}`}>{c.number} &nbsp; {c.title}</a>)}

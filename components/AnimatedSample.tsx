@@ -91,7 +91,7 @@ export default function AnimatedSample({ concept }: { concept: Concept }) {
           <h2>{concept === "temple" ? "Step into our forever." : "A celebration in bloom."}</h2>
           <span>Shikha & Vedant</span>
           <p className="animated-sample__chapter-note">This is a short motion study. The full invitation will continue with the couple’s story and celebrations.</p>
-          <Link href="/samples">Compare the three styles</Link>
+          <Link href="/samples">Compare all five styles</Link>
         </div>
       </section>
     </> : <section className="animated-sample__heirloom" aria-label="Heirloom card opening preview">
@@ -111,7 +111,7 @@ export default function AnimatedSample({ concept }: { concept: Concept }) {
           <span>❀</span>
           <h2>Shikha <em>&</em> Vedant</h2>
           <p>joyfully invite you to celebrate their wedding.</p>
-          <Link href="/samples">Compare the three styles</Link>
+          <Link href="/samples">Compare all five styles</Link>
         </div>
       </div>
       {!opened && <p className="animated-sample__tap-hint">TAP THE SEAL TO OPEN</p>}
