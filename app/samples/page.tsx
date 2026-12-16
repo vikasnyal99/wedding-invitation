@@ -1,0 +1,93 @@
+import type { Metadata } from "next";
+import "./samples.css";
+
+export const metadata: Metadata = {
+  title: "Wedding invitation style samples | Vediho",
+  description: "Three visual directions for the Shikha and Vedant invitation, shown for desktop and mobile.",
+};
+
+const concepts = [
+  {
+    id: "temple",
+    number: "01",
+    title: "The Temple Passage",
+    note: "A cinematic entrance with carved architecture, warm light and a scroll journey toward the ceremony.",
+    motion: "On scroll: archway depth, bells sway, camera travels through the entrance.",
+  },
+  {
+    id: "garden",
+    number: "02",
+    title: "The Royal Garden",
+    note: "A dreamlike floral mandap with a reflective lotus pond and a softer, more romantic mood.",
+    motion: "On scroll: floating petals, water shimmer, mandap reveal and story panels.",
+  },
+  {
+    id: "heirloom",
+    number: "03",
+    title: "The Heirloom Invitation",
+    note: "A tactile card experience with silk, gold foil and an opening seal, inspired by premium printed invitations.",
+    motion: "On tap: wax seal opens, ribbon parts, invitation unfolds into the event details.",
+  },
+];
+
+function InvitationFrame({ concept, mobile = false }: { concept: string; mobile?: boolean }) {
+  return (
+    <div className={`sample-frame sample-frame--${concept} ${mobile ? "sample-frame--mobile" : "sample-frame--desktop"}`}>
+      <div className="sample-frame__art" />
+      {concept !== "heirloom" && <div className="sample-frame__shade" />}
+      <div className="sample-frame__border" />
+      <div className="sample-frame__topline">
+        <span className="sample-frame__brand">VEDIHO <span>✦</span> INVITATIONS</span>
+        {!mobile && <span className="sample-frame__nav">THE STORY&nbsp;&nbsp;&nbsp; THE CELEBRATIONS&nbsp;&nbsp;&nbsp; RSVP</span>}
+        {mobile && <span className="sample-frame__nav">☰</span>}
+      </div>
+      {concept === "temple" && <div className="sample-frame__copy sample-frame__copy--temple">
+        <span className="sample-frame__eyebrow">WITH THE BLESSINGS OF OUR FAMILIES</span>
+        <h3>Shikha <em>&</em> Vedant</h3>
+        <p>The beginning of our forever</p>
+        <span className="sample-frame__cta">ENTER THE CELEBRATION</span>
+      </div>}
+      {concept === "garden" && <div className="sample-frame__copy sample-frame__copy--garden">
+        <span className="sample-frame__eyebrow">A LOVE STORY IN FULL BLOOM</span>
+        <h3>Shikha <em>&</em> Vedant</h3>
+        <p>Where every moment becomes a memory</p>
+        <span className="sample-frame__cta">OPEN OUR INVITATION</span>
+      </div>}
+      {concept === "heirloom" && <div className="sample-frame__copy sample-frame__copy--heirloom">
+        <span className="sample-frame__eyebrow">A PERSONAL INVITATION</span>
+        <span className="sample-frame__flourish">✦</span>
+        <h3>Shikha <em>&</em> Vedant</h3>
+        <p>With love, we invite you to celebrate with us.</p>
+        <span className="sample-frame__cta">BREAK THE SEAL</span>
+      </div>}
+      <div className="sample-frame__bottomline"><span>AN INVITATION TO REMEMBER</span><span>SCROLL TO DISCOVER ↓</span></div>
+    </div>
+  );
+}
+
+export default function SamplesPage() {
+  return <main className="samples-page">
+    <header className="samples-header">
+      <div className="samples-header__brand">VEDIHO <span>✦</span> INVITATIONS</div>
+      <div className="samples-header__content">
+        <p className="samples-kicker">VISUAL DIRECTION STUDY · SHIKHA & VEDANT</p>
+        <h1>Three ways to begin<br /><em>a celebration.</em></h1>
+        <p>These are visual samples of the opening screen. Names are illustrative. Once you choose a direction, I’ll develop its animation and the rest of the invitation around it.</p>
+      </div>
+      <nav aria-label="Jump to a style">
+        {concepts.map((c) => <a key={c.id} href={`#${c.id}`}>{c.number} &nbsp; {c.title}</a>)}
+      </nav>
+    </header>
+    {concepts.map((concept) => <section className="concept" id={concept.id} key={concept.id}>
+      <div className="concept__heading">
+        <div><p className="samples-kicker">DIRECTION {concept.number}</p><h2>{concept.title}</h2><p>{concept.note}</p></div>
+        <p className="concept__motion"><strong>Motion idea</strong><br />{concept.motion}</p>
+      </div>
+      <div className="concept__frames">
+        <div className="concept__display"><span className="concept__label">DESKTOP VIEW</span><InvitationFrame concept={concept.id} /></div>
+        <div className="concept__phone"><span className="concept__label">MOBILE VIEW</span><div className="concept__phone-shell"><InvitationFrame concept={concept.id} mobile /></div></div>
+      </div>
+    </section>)}
+    <footer className="samples-footer">STYLE SAMPLES ONLY · NO FINAL DESIGN SELECTED</footer>
+  </main>;
+}
