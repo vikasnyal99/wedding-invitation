@@ -13,9 +13,15 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000/samples` to compare three desktop and mobile visual directions. The earlier motion sketch remains at `http://localhost:3000/shikha-vedant`.
+Open `http://localhost:3000/samples` to compare three desktop and mobile visual directions. Each style has a **Play animation sample** link:
 
-The style samples are visual layouts for review. Their proposed motion is described beside each concept; the full animated invitation will be developed after a direction is chosen.
+- `/samples/temple` — scroll through a temple approach.
+- `/samples/garden` — scroll through a floral mandap reveal.
+- `/samples/heirloom` — tap the seal to open the card.
+
+The earlier motion sketch remains at `http://localhost:3000/shikha-vedant`.
+
+The style samples are short interactive motion studies using the existing artwork. The full invitation will be developed after a direction is chosen.
 
 The couple-specific content is in `lib/invitations.ts`. The shared experience is in `components/InvitationExperience.tsx`.
 

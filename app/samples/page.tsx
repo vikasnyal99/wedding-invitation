@@ -72,7 +72,7 @@ export default function SamplesPage() {
       <div className="samples-header__content">
         <p className="samples-kicker">VISUAL DIRECTION STUDY · SHIKHA & VEDANT</p>
         <h1>Three ways to begin<br /><em>a celebration.</em></h1>
-        <p>These are visual samples of the opening screen. Names are illustrative. Once you choose a direction, I’ll develop its animation and the rest of the invitation around it.</p>
+        <p>Compare the three visual directions, then play each short animation sample. Names are illustrative; the complete invitation will follow the direction you choose.</p>
       </div>
       <nav aria-label="Jump to a style">
         {concepts.map((c) => <a key={c.id} href={`#${c.id}`}>{c.number} &nbsp; {c.title}</a>)}
@@ -80,7 +80,7 @@ export default function SamplesPage() {
     </header>
     {concepts.map((concept) => <section className="concept" id={concept.id} key={concept.id}>
       <div className="concept__heading">
-        <div><p className="samples-kicker">DIRECTION {concept.number}</p><h2>{concept.title}</h2><p>{concept.note}</p></div>
+        <div><p className="samples-kicker">DIRECTION {concept.number}</p><h2>{concept.title}</h2><p>{concept.note}</p><a className="concept__play" href={`/samples/${concept.id}`}>Play animation sample <span aria-hidden="true">↗</span></a></div>
         <p className="concept__motion"><strong>Motion idea</strong><br />{concept.motion}</p>
       </div>
       <div className="concept__frames">
