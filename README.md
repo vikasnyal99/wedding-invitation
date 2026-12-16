@@ -1,40 +1,28 @@
-# Wedding invitation website
+# Vediho wedding invitations
 
-A reusable website for premium Indian wedding invitations. Each couple will have a dedicated URL, such as `https://invitation.vediho.com/shikha-vedant`.
+A reusable Next.js website for premium Indian wedding invitations. Each couple has a dedicated path such as `/shikha-vedant`; their chosen visual template is stored with their content in `lib/invitations.ts`.
 
-## Current prototype
+## Preview the five templates
 
-The first visual prototype is available at `/shikha-vedant`. It demonstrates an invitation opening, a scroll-led temple approach, and the reveal of the invitation message. The names and wording are sample content; no wedding date or venue has been assumed.
+Run `npm install` and `npm run dev` in this directory, then open `http://localhost:3000/samples`.
 
-Run it locally:
+- `/samples/temple` — a scroll-led temple entrance and warm architectural invitation.
+- `/samples/garden` — a floral mandap journey and romantic garden invitation.
+- `/samples/heirloom` — a wax seal, ribbon, and unfolding paper invitation.
+- `/samples/storybook` — turning pages and an illustrated palace story.
+- `/samples/lavender` — an untied bow, unfolding cover, and lavender garden.
 
-```bash
-npm install
-npm run dev
-```
+Each route includes a complete responsive sample: opening, story, celebrations, visual moments, venue, and RSVP preview. `/shikha-vedant` demonstrates the couple-specific URL using the template configured in `lib/invitations.ts`.
 
-Open `http://localhost:3000/samples` to compare three desktop and mobile visual directions. Each style has a **Play animation sample** link:
+The dates, venue, event details, and story text are placeholders until the client supplies approved information. The RSVP preview does not collect guest responses. Production RSVP storage, maps, media, and final content will be added once requirements are confirmed.
 
-- `/samples/temple` — scroll through a temple approach.
-- `/samples/garden` — scroll through a floral mandap reveal.
-- `/samples/heirloom` — tap the seal to open the card.
+## Project structure
 
-The earlier motion sketch remains at `http://localhost:3000/shikha-vedant`.
+- `lib/invitations.ts`: couple-specific names, template selection, and content.
+- `components/AnimatedSample.tsx`: Temple and Garden opening experiences.
+- `components/NewSample.tsx`: Heirloom, Storybook, and Lavender openings.
+- `components/InvitationSections.tsx`: responsive invitation sections shared across templates.
+- `app/samples/`: comparison gallery and template preview routes.
+- `app/[slug]/`: client path-based invitation route.
 
-The style samples are short interactive motion studies using the existing artwork. The full invitation will be developed after a direction is chosen.
-
-The couple-specific content is in `lib/invitations.ts`. The shared experience is in `components/InvitationExperience.tsx`.
-
-## Project direction
-
-- Mobile-first invitation experience with polished, accessible animation.
-- A reusable page system with couple-specific content, media, colours, and event details.
-- Clean URL slugs using lowercase names and hyphens.
-- Visual direction and page structure to be chosen after reviewing reference videos.
-
-## Decisions to make
-
-1. Review reference videos and agree on the visual direction and motion style.
-2. Define the information and features each invitation needs (events, venue maps, RSVP, gallery, language, etc.).
-3. Extend the chosen Next.js and TypeScript prototype into the full invitation after the visual direction is approved.
-4. Choose content management and hosting based on the number of clients and required features.
+The five styles share a content model, but their colours, card shapes, framing, and animation differ. Motion respects reduced-motion settings.

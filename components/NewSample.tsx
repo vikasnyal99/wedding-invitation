@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import "@/app/samples/new-samples.css";
+import InvitationSections from "@/components/InvitationSections";
+import { invitations, type Invitation } from "@/lib/invitations";
 
 type Concept = "heirloom" | "storybook" | "lavender";
 
@@ -12,7 +14,8 @@ const titles: Record<Concept, string> = {
   lavender: "The Lavender Reveal",
 };
 
-export default function NewSample({ concept }: { concept: Concept }) {
+export default function NewSample({ concept, invitation }: { concept: Concept; invitation?: Invitation }) {
+  const couple = invitation ?? invitations["shikha-vedant"];
   const [opened, setOpened] = useState(false);
   return <main className={`experience experience--${concept} ${opened ? "experience--opened" : ""}`}>
     <nav className="experience__nav" aria-label="Sample navigation">
@@ -29,7 +32,7 @@ export default function NewSample({ concept }: { concept: Concept }) {
           <div className="heirloom__cover">
             <div className="heirloom__foil">✦</div>
             <p>AN INVITATION TO CELEBRATE</p>
-            <h1>Shikha <em>&</em> Vedant</h1>
+            <h1>{couple.bride} <em>&amp;</em> {couple.groom}</h1>
             <span>With love, from our families to yours</span>
           </div>
           <div className="heirloom__flap" />
@@ -43,7 +46,7 @@ export default function NewSample({ concept }: { concept: Concept }) {
           <div className="heirloom__letter-inner">
             <p>WITH THE BLESSINGS OF OUR FAMILIES</p>
             <span className="heirloom__ornament">❀</span>
-            <h2>Shikha <em>&</em> Vedant</h2>
+            <h2>{couple.bride} <em>&amp;</em> {couple.groom}</h2>
             <p>joyfully invite you to celebrate their wedding.</p>
             <div className="heirloom__rule" />
             <span>THE CELEBRATION BEGINS HERE</span>
@@ -55,7 +58,7 @@ export default function NewSample({ concept }: { concept: Concept }) {
         <div className="storybook__title">
           <p>AN INVITATION TO OUR STORY</p>
           <span>❦</span>
-          <h1>Shikha <em>&</em> Vedant</h1>
+          <h1>{couple.bride} <em>&amp;</em> {couple.groom}</h1>
           <p>Every love story begins somewhere.</p>
           <button onClick={() => setOpened(true)} disabled={opened}>Turn the page <span>↗</span></button>
         </div>
@@ -75,7 +78,7 @@ export default function NewSample({ concept }: { concept: Concept }) {
           <div className="lavender__cover-copy">
             <p>WITH LOVE, WE INVITE YOU</p>
             <div>✧</div>
-            <h1>Shikha <em>&</em> Vedant</h1>
+            <h1>{couple.bride} <em>&amp;</em> {couple.groom}</h1>
             <span>A celebration written in the stars</span>
           </div>
           <div className="lavender__ribbon lavender__ribbon--left" />
@@ -90,7 +93,8 @@ export default function NewSample({ concept }: { concept: Concept }) {
         </div>
         {!opened && <p className="experience__hint">TAP THE RIBBON TO OPEN</p>}
       </>}
-      <div className="experience__bottom">A PERSONAL INVITATION · SHIKHA & VEDANT</div>
+      <div className="experience__bottom">A PERSONAL INVITATION · {couple.bride.toUpperCase()} &amp; {couple.groom.toUpperCase()}</div>
     </section>
+    <InvitationSections invitation={couple} template={concept} />
   </main>;
 }

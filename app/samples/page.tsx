@@ -93,7 +93,7 @@ export default function SamplesPage() {
       <div className="samples-header__content">
         <p className="samples-kicker">VISUAL DIRECTION STUDY · SHIKHA & VEDANT</p>
         <h1>Five ways to begin<br /><em>a celebration.</em></h1>
-        <p>Compare five visual directions, then play each short animation sample. Names are illustrative; the complete invitation will follow the direction you choose.</p>
+        <p>Explore five complete invitation templates on desktop or mobile. Their names and wedding details are sample content until a style is selected.</p>
       </div>
       <nav aria-label="Jump to a style">
         {concepts.map((c) => <a key={c.id} href={`#${c.id}`}>{c.number} &nbsp; {c.title}</a>)}
@@ -101,7 +101,7 @@ export default function SamplesPage() {
     </header>
     {concepts.map((concept) => <section className="concept" id={concept.id} key={concept.id}>
       <div className="concept__heading">
-        <div><p className="samples-kicker">DIRECTION {concept.number}</p><h2>{concept.title}</h2><p>{concept.note}</p><a className="concept__play" href={`/samples/${concept.id}`}>Play animation sample <span aria-hidden="true">↗</span></a></div>
+        <div><p className="samples-kicker">DIRECTION {concept.number}</p><h2>{concept.title}</h2><p>{concept.note}</p><a className="concept__play" href={`/samples/${concept.id}`}>Explore full template <span aria-hidden="true">↗</span></a></div>
         <p className="concept__motion"><strong>Motion idea</strong><br />{concept.motion}</p>
       </div>
       <div className="concept__frames">
@@ -109,6 +109,6 @@ export default function SamplesPage() {
         <div className="concept__phone"><span className="concept__label">MOBILE VIEW</span><div className="concept__phone-shell"><InvitationFrame concept={concept.id} mobile /></div></div>
       </div>
     </section>)}
-    <footer className="samples-footer">STYLE SAMPLES ONLY · NO FINAL DESIGN SELECTED</footer>
+    <footer className="samples-footer">FIVE COMPLETE TEMPLATE PREVIEWS · NO FINAL DESIGN SELECTED</footer>
   </main>;
 }

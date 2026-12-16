@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getInvitation, invitations } from "@/lib/invitations";
-import InvitationExperience from "@/components/InvitationExperience";
+import AnimatedSample from "@/components/AnimatedSample";
+import NewSample from "@/components/NewSample";
 
 export function generateStaticParams() {
   return Object.keys(invitations).map((slug) => ({ slug }));
@@ -21,5 +22,7 @@ export default async function InvitationPage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   const invitation = getInvitation(slug);
   if (!invitation) notFound();
-  return <InvitationExperience invitation={invitation} />;
+  const template = invitation.template ?? "temple";
+  if (template === "temple" || template === "garden") return <AnimatedSample concept={template} invitation={invitation} />;
+  return <NewSample concept={template} invitation={invitation} />;
 }

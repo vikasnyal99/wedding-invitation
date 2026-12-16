@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import "@/app/samples/animated.css";
+import InvitationSections from "@/components/InvitationSections";
+import { invitations, type Invitation } from "@/lib/invitations";
 
 type Concept = "temple" | "garden" | "heirloom";
 
@@ -12,7 +14,8 @@ const names: Record<Concept, string> = {
   heirloom: "The Heirloom Invitation",
 };
 
-export default function AnimatedSample({ concept }: { concept: Concept }) {
+export default function AnimatedSample({ concept, invitation }: { concept: Concept; invitation?: Invitation }) {
+  const couple = invitation ?? invitations["shikha-vedant"];
   const journey = useRef<HTMLElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
   const foregroundLeft = useRef<HTMLDivElement>(null);
@@ -75,7 +78,7 @@ export default function AnimatedSample({ concept }: { concept: Concept }) {
           <div className="animated-sample__corner animated-sample__corner--tr">✧</div>
           <div className="animated-sample__intro" ref={heroText}>
             <p className="animated-sample__eyebrow">{concept === "temple" ? "WITH THE BLESSINGS OF OUR FAMILIES" : "A LOVE STORY IN FULL BLOOM"}</p>
-            <h1>Shikha <em>&</em> Vedant</h1>
+            <h1>{couple.bride} <em>&amp;</em> {couple.groom}</h1>
             <p className="animated-sample__subhead">{concept === "temple" ? "The beginning of our forever" : "Where every moment becomes a memory"}</p>
             <span className="animated-sample__scroll">Scroll to experience <span>↓</span></span>
           </div>
@@ -89,9 +92,9 @@ export default function AnimatedSample({ concept }: { concept: Concept }) {
         <div className="animated-sample__chapter-inner">
           <p>THE INVITATION</p>
           <h2>{concept === "temple" ? "Step into our forever." : "A celebration in bloom."}</h2>
-          <span>Shikha & Vedant</span>
-          <p className="animated-sample__chapter-note">This is a short motion study. The full invitation will continue with the couple’s story and celebrations.</p>
-          <Link href="/samples">Compare all five styles</Link>
+          <span>{couple.bride} &amp; {couple.groom}</span>
+          <p className="animated-sample__chapter-note">Together with our families, we invite you to share in every beautiful moment.</p>
+          <a href="#our-story">Continue the invitation ↓</a>
         </div>
       </section>
     </> : <section className="animated-sample__heirloom" aria-label="Heirloom card opening preview">
@@ -99,7 +102,7 @@ export default function AnimatedSample({ concept }: { concept: Concept }) {
       <div className="animated-sample__heirloom-shade" />
       <div className="animated-sample__heirloom-cover">
         <p>A PERSONAL INVITATION</p>
-        <h1>Shikha <em>&</em> Vedant</h1>
+        <h1>{couple.bride} <em>&amp;</em> {couple.groom}</h1>
         <p>With love, we invite you to celebrate with us.</p>
       </div>
       <div className="animated-sample__ribbon animated-sample__ribbon--left" />
@@ -109,12 +112,13 @@ export default function AnimatedSample({ concept }: { concept: Concept }) {
         <div className="animated-sample__paper-border">
           <p>WITH THE BLESSINGS OF OUR FAMILIES</p>
           <span>❀</span>
-          <h2>Shikha <em>&</em> Vedant</h2>
+          <h2>{couple.bride} <em>&amp;</em> {couple.groom}</h2>
           <p>joyfully invite you to celebrate their wedding.</p>
           <Link href="/samples">Compare all five styles</Link>
         </div>
       </div>
       {!opened && <p className="animated-sample__tap-hint">TAP THE SEAL TO OPEN</p>}
     </section>}
+    <InvitationSections invitation={couple} template={concept} />
   </main>;
 }
