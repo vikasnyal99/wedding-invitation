@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import "@/app/sv-templates/new-samples.css";
+import "@/app/sv-templates/heirloom.css";
 import InvitationSections from "@/components/InvitationSections";
 import { previewInvitation, type Invitation } from "@/lib/invitations";
 
@@ -27,32 +28,42 @@ export default function NewSample({ concept, invitation }: { concept: Concept; i
       <div className="experience__art" />
       <div className="experience__shade" />
       {concept === "heirloom" && <>
-        <div className="heirloom__envelope">
-          <div className="heirloom__back" />
-          <div className="heirloom__cover">
-            <div className="heirloom__foil">✦</div>
-            <p>AN INVITATION TO CELEBRATE</p>
-            <h1>{couple.bride} <em>&amp;</em> {couple.groom}</h1>
-            <span>With love, from our families to yours</span>
+        <div className="heirloom-scene">
+          <div className="heirloom-card">
+            <div className="heirloom-message" aria-hidden={!opened}>
+              <img src="/images/concepts/heirloom-card-cutout.webp" alt="" />
+              <div className="heirloom-message__copy">
+                <p>WITH THE BLESSINGS OF OUR FAMILIES</p>
+                <span aria-hidden="true">❀</span>
+                <h2>{couple.bride} <em>&amp;</em> {couple.groom}</h2>
+                <p>joyfully invite you to celebrate their wedding</p>
+              </div>
+            </div>
+            <div className="heirloom-leaf">
+              <img src="/images/concepts/heirloom-card-cutout.webp" alt="" />
+              <div className="heirloom-front-copy">
+                <p>A PERSONAL INVITATION</p>
+                <span aria-hidden="true">✦</span>
+                <h1>{couple.bride} <em>&amp;</em> {couple.groom}</h1>
+                <p>With love, we invite you to celebrate with us.</p>
+              </div>
+              <div className="heirloom-ribbon heirloom-ribbon--left" />
+              <div className="heirloom-ribbon heirloom-ribbon--right" />
+              <button className="heirloom-wax" onClick={() => setOpened(true)} disabled={opened} aria-label="Break the wax seal and open the invitation"><span>❀</span></button>
+              <div className="heirloom-wax-piece heirloom-wax-piece--left" aria-hidden="true">❀</div>
+              <div className="heirloom-wax-piece heirloom-wax-piece--right" aria-hidden="true">❀</div>
+            </div>
           </div>
-          <div className="heirloom__flap" />
-          <div className="heirloom__ribbon heirloom__ribbon--left" />
-          <div className="heirloom__ribbon heirloom__ribbon--right" />
-          <button className="heirloom__seal" onClick={() => setOpened(true)} disabled={opened} aria-label="Break the wax seal and open the invitation"><span>✦</span></button>
-          <div className="heirloom__seal-piece heirloom__seal-piece--left">✦</div>
-          <div className="heirloom__seal-piece heirloom__seal-piece--right">✦</div>
-        </div>
-        <div className="heirloom__letter" aria-hidden={!opened}>
-          <div className="heirloom__letter-inner">
-            <p>WITH THE BLESSINGS OF OUR FAMILIES</p>
-            <span className="heirloom__ornament">❀</span>
-            <h2>{couple.bride} <em>&amp;</em> {couple.groom}</h2>
-            <p>joyfully invite you to celebrate their wedding.</p>
-            <div className="heirloom__rule" />
-            <span>THE CELEBRATION BEGINS HERE</span>
+          <div className="heirloom-side-copy">
+            <p>A PERSONAL INVITATION</p>
+            <span aria-hidden="true">✦</span>
+            <h1>{couple.bride} <em>&amp;</em> {couple.groom}</h1>
+            <p>With love, we invite you to celebrate with us.</p>
+            <button onClick={() => setOpened(true)} disabled={opened}>Break the seal</button>
           </div>
         </div>
         {!opened && <p className="experience__hint">TAP THE WAX SEAL TO OPEN</p>}
+        {opened && <a className="experience__hint heirloom-scroll" href="#our-story">SCROLL TO DISCOVER ↓</a>}
       </>}
       {concept === "storybook" && <>
         <div className="storybook__title">
