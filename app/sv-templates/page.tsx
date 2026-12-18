@@ -101,7 +101,7 @@ export default function SamplesPage() {
     </header>
     {concepts.map((concept) => <section className="concept" id={concept.id} key={concept.id}>
       <div className="concept__heading">
-        <div><p className="samples-kicker">DIRECTION {concept.number}</p><h2>{concept.title}</h2><p>{concept.note}</p><a className="concept__play" href={`/samples/${concept.id}`}>Explore full template <span aria-hidden="true">↗</span></a></div>
+        <div><p className="samples-kicker">DIRECTION {concept.number}</p><h2>{concept.title}</h2><p>{concept.note}</p><a className="concept__play" href={`/sv-templates/${concept.id}`}>Explore full template <span aria-hidden="true">↗</span></a></div>
         <p className="concept__motion"><strong>Motion idea</strong><br />{concept.motion}</p>
       </div>
       <div className="concept__frames">

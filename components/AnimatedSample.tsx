@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import "@/app/samples/animated.css";
+import "@/app/sv-templates/animated.css";
 import InvitationSections from "@/components/InvitationSections";
-import { invitations, type Invitation } from "@/lib/invitations";
+import { previewInvitation, type Invitation } from "@/lib/invitations";
 
 type Concept = "temple" | "garden" | "heirloom";
 
@@ -15,7 +15,7 @@ const names: Record<Concept, string> = {
 };
 
 export default function AnimatedSample({ concept, invitation }: { concept: Concept; invitation?: Invitation }) {
-  const couple = invitation ?? invitations["shikha-vedant"];
+  const couple = invitation ?? previewInvitation;
   const journey = useRef<HTMLElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
   const foregroundLeft = useRef<HTMLDivElement>(null);
@@ -57,7 +57,7 @@ export default function AnimatedSample({ concept, invitation }: { concept: Conce
 
   return <main className={`animated-sample animated-sample--${concept} ${opened ? "animated-sample--opened" : ""}`}>
     <nav className="animated-sample__nav" aria-label="Sample navigation">
-      <Link href="/samples">← All styles</Link>
+      <Link href="/sv-templates">← All styles</Link>
       <span>VEDIHO <b>✦</b> INVITATIONS</span>
       <span className="animated-sample__nav-label">{names[concept]}</span>
     </nav>
@@ -114,7 +114,7 @@ export default function AnimatedSample({ concept, invitation }: { concept: Conce
           <span>❀</span>
           <h2>{couple.bride} <em>&amp;</em> {couple.groom}</h2>
           <p>joyfully invite you to celebrate their wedding.</p>
-          <Link href="/samples">Compare all five styles</Link>
+          <Link href="/sv-templates">Compare all five styles</Link>
         </div>
       </div>
       {!opened && <p className="animated-sample__tap-hint">TAP THE SEAL TO OPEN</p>}

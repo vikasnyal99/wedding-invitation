@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import "@/app/samples/new-samples.css";
+import "@/app/sv-templates/new-samples.css";
 import InvitationSections from "@/components/InvitationSections";
-import { invitations, type Invitation } from "@/lib/invitations";
+import { previewInvitation, type Invitation } from "@/lib/invitations";
 
 type Concept = "heirloom" | "storybook" | "lavender";
 
@@ -15,11 +15,11 @@ const titles: Record<Concept, string> = {
 };
 
 export default function NewSample({ concept, invitation }: { concept: Concept; invitation?: Invitation }) {
-  const couple = invitation ?? invitations["shikha-vedant"];
+  const couple = invitation ?? previewInvitation;
   const [opened, setOpened] = useState(false);
   return <main className={`experience experience--${concept} ${opened ? "experience--opened" : ""}`}>
     <nav className="experience__nav" aria-label="Sample navigation">
-      <Link href="/samples">← All styles</Link>
+      <Link href="/sv-templates">← All styles</Link>
       <span>VEDIHO ✦ INVITATIONS</span>
       <span>{titles[concept]}</span>
     </nav>

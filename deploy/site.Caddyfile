@@ -1,6 +1,8 @@
 :8080 {
   root * /srv
   encode gzip
+  @home path /
+  redir @home /sv-templates 308
   try_files {path} {path}.html {path}/index.html
   file_server
 }

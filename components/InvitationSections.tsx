@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Invitation } from "@/lib/invitations";
-import "@/app/samples/full-invitation.css";
+import "@/app/sv-templates/full-invitation.css";
 
 export type Template = "temple" | "garden" | "heirloom" | "storybook" | "lavender";
 
