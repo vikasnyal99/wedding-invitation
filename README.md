@@ -2,6 +2,8 @@
 
 A reusable Next.js website for premium Indian wedding invitations. Each couple has a dedicated path such as `/shikha-vedant`; their chosen visual template is stored with their content in `lib/invitations.ts`.
 
+The current preview is deployed at [invitation.vediho.com](https://invitation.vediho.com). The sample couple route is [Shikha & Vedant](https://invitation.vediho.com/shikha-vedant).
+
 ## Preview the five templates
 
 Run `npm install` and `npm run dev` in this directory, then open `http://localhost:3000/samples`.
@@ -26,3 +28,7 @@ The dates, venue, event details, and story text are placeholders until the clien
 - `app/[slug]/`: client path-based invitation route.
 
 The five styles share a content model, but their colours, card shapes, framing, and animation differ. Motion respects reduced-motion settings.
+
+## Deployment
+
+`npm run build` creates a static export in `out/`. The EC2 deployment and reverse proxy layout are documented in [`deploy/README.md`](deploy/README.md). Real RSVP submissions are not enabled in this preview.
