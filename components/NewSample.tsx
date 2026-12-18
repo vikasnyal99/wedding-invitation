@@ -28,38 +28,30 @@ export default function NewSample({ concept, invitation }: { concept: Concept; i
       <div className="experience__art" />
       <div className="experience__shade" />
       {concept === "heirloom" && <>
-        <div className="heirloom-scene">
-          <div className="heirloom-card">
-            <div className="heirloom-message" aria-hidden={!opened}>
-              <img src="/images/concepts/heirloom-card-cutout.webp" alt="" />
-              <div className="heirloom-message__copy">
-                <p>WITH THE BLESSINGS OF OUR FAMILIES</p>
-                <span aria-hidden="true">❀</span>
-                <h2>{couple.bride} <em>&amp;</em> {couple.groom}</h2>
-                <p>joyfully invite you to celebrate their wedding</p>
-              </div>
-            </div>
-            <div className="heirloom-leaf">
-              <img src="/images/concepts/heirloom-card-cutout.webp" alt="" />
-              <div className="heirloom-front-copy">
-                <p>A PERSONAL INVITATION</p>
-                <span aria-hidden="true">✦</span>
-                <h1>{couple.bride} <em>&amp;</em> {couple.groom}</h1>
-                <p>With love, we invite you to celebrate with us.</p>
-              </div>
-              <div className="heirloom-ribbon heirloom-ribbon--left" />
-              <div className="heirloom-ribbon heirloom-ribbon--right" />
-              <button className="heirloom-wax" onClick={() => setOpened(true)} disabled={opened} aria-label="Break the wax seal and open the invitation"><span>❀</span></button>
-              <div className="heirloom-wax-piece heirloom-wax-piece--left" aria-hidden="true">❀</div>
-              <div className="heirloom-wax-piece heirloom-wax-piece--right" aria-hidden="true">❀</div>
-            </div>
-          </div>
-          <div className="heirloom-side-copy">
-            <p>A PERSONAL INVITATION</p>
-            <span aria-hidden="true">✦</span>
+        <div className="heirloom-photo-ribbon">
+          <div className="heirloom-photo-ribbon__half heirloom-photo-ribbon__half--left" aria-hidden="true" />
+          <div className="heirloom-photo-ribbon__half heirloom-photo-ribbon__half--right" aria-hidden="true" />
+          <svg className="heirloom-photo-ribbon__crack" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M51 2 43 24 55 42 44 57 56 76 48 98" />
+          </svg>
+          <button className="heirloom-photo-ribbon__button" onClick={() => setOpened(true)} disabled={opened} aria-label="Break the original lotus wax seal and open the invitation" />
+        </div>
+        <div className="heirloom-photo-copy">
+          <p>A PERSONAL INVITATION</p>
+          <span aria-hidden="true">✦</span>
+          <div>
             <h1>{couple.bride} <em>&amp;</em> {couple.groom}</h1>
             <p>With love, we invite you to celebrate with us.</p>
-            <button onClick={() => setOpened(true)} disabled={opened}>Break the seal</button>
+          </div>
+          <button onClick={() => setOpened(true)} disabled={opened}>Break the seal</button>
+        </div>
+        <div className="heirloom-open-card" aria-hidden={!opened}>
+          <img src="/images/concepts/heirloom-card-cutout.webp" alt="" />
+          <div className="heirloom-open-card__copy">
+            <p>WITH THE BLESSINGS OF OUR FAMILIES</p>
+            <span aria-hidden="true">❀</span>
+            <h2>{couple.bride} <em>&amp;</em> {couple.groom}</h2>
+            <p>joyfully invite you to celebrate their wedding</p>
           </div>
         </div>
         {!opened && <p className="experience__hint">TAP THE WAX SEAL TO OPEN</p>}
