@@ -19,10 +19,10 @@
 .temple-journey__copy h1 em { font-weight: 400; color: #ffdfaa; }
 .temple-journey__copy > p:not(.temple-journey__eyebrow) { max-width: 390px; margin: 16px 0 0; font: italic clamp(1.15rem,1.8vw,1.6rem)/1.24 var(--font-display); }
 .temple-journey__detail { display: block; margin-top: 14px; font: 700 10px/1.4 Arial,sans-serif; letter-spacing: .18em; text-transform: uppercase; }
-.temple-journey__copy--4 { left: 50%; top: 70%; bottom: auto; width: min(35vw,490px); transform: translateX(-50%); text-align: center; color: #6b3e25; text-shadow: 0 1px 0 #fff6dc91; animation: temple-card-caption-in 1s ease both; }
-.temple-journey__copy--4 h1 { font-size: clamp(2rem,3.2vw,3.5rem); }
-.temple-journey__copy--4 > p:not(.temple-journey__eyebrow) { margin: 10px auto 0; font-size: clamp(1rem,1.3vw,1.3rem); }
-.temple-journey__copy--4 .temple-journey__detail { font-size: 9px; }
+.temple-journey__copy--5 { left: 50%; top: 69%; bottom: auto; width: min(35vw,490px); transform: translateX(-50%); text-align: center; color: #6b3e25; text-shadow: 0 1px 0 #fff6dc91; animation: temple-card-caption-in 1s ease both; }
+.temple-journey__copy--5 h1 { font-size: clamp(2rem,3.2vw,3.5rem); }
+.temple-journey__copy--5 > p:not(.temple-journey__eyebrow) { margin: 10px auto 0; font-size: clamp(1rem,1.3vw,1.3rem); }
+.temple-journey__copy--5 .temple-journey__detail { font-size: 9px; }
 @keyframes temple-caption-in { from { opacity: 0; filter: blur(5px); } to { opacity: 1; filter: none; } }
 @keyframes temple-card-caption-in { from { opacity: 0; transform: translate(-50%,15px); } to { opacity: 1; transform: translate(-50%,0); } }
 
@@ -31,6 +31,7 @@
 .temple-journey__final h1 { margin: 0 0 17px; font: 400 clamp(3.3rem,6vw,6.5rem)/.92 var(--font-display); letter-spacing: -.05em; white-space: nowrap; }
 .temple-journey__final h1 em { font-size: .7em; font-weight: 400; }
 .temple-journey__final span { display: block; font: italic clamp(1.05rem,1.8vw,1.65rem)/1.2 var(--font-display); }
+.temple-journey__final small { display: block; margin-top: 17px; font: 700 clamp(9px,.85vw,12px)/1.55 Arial,sans-serif; letter-spacing: .12em; text-transform: uppercase; }
 
 .temple-journey__controls { position: absolute; z-index: 5; bottom: 64px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 15px; color: #fff9eb; font: 700 10px Arial,sans-serif; letter-spacing: .15em; text-shadow: 0 2px 12px #1c0b05; }
 .temple-journey__controls button { width: 34px; height: 34px; border: 1px solid #fff6dfae; border-radius: 50%; background: #2d180a69; color: inherit; font: 18px Georgia,serif; cursor: pointer; backdrop-filter: blur(6px); }
@@ -45,6 +46,7 @@
   .temple-journey__scene--approach.is-current { transform: scale(var(--camera-scale)); }
   .temple-journey__scene--approach.is-past { transform: scale(2.18); }
   .temple-journey__scene--gate { background-position: center; }
+  .temple-journey__scene--hall { background-position: center; }
   .temple-journey__scene--shrine { background-position: center; }
   .temple-journey__scene--feet { background-position: center; }
   .temple-journey__copy { left: 7%; right: 7%; bottom: 17%; width: auto; text-align: center; }
@@ -53,19 +55,20 @@
   .temple-journey__copy h1 { font-size: clamp(2.8rem,12vw,4rem); }
   .temple-journey__copy > p:not(.temple-journey__eyebrow) { margin: 13px auto 0; font-size: clamp(1.05rem,4.6vw,1.35rem); }
   .temple-journey__detail { margin-top: 12px; font-size: 9px; }
-  .temple-journey__copy--4 { top: 72%; bottom: auto; left: 50%; right: auto; width: 79%; }
-  .temple-journey__copy--4 h1 { font-size: clamp(2rem,8vw,2.8rem); }
-  .temple-journey__copy--4 > p:not(.temple-journey__eyebrow) { font-size: 1rem; }
+  .temple-journey__copy--5 { top: 70%; bottom: auto; left: 50%; right: auto; width: 79%; }
+  .temple-journey__copy--5 h1 { font-size: clamp(2rem,8vw,2.8rem); }
+  .temple-journey__copy--5 > p:not(.temple-journey__eyebrow) { font-size: 1rem; }
   .temple-journey__final { top: 60%; width: 85%; }
   .temple-journey__final p { font-size: 8px; letter-spacing: .13em; margin-bottom: 11px; }
   .temple-journey__final h1 { font-size: clamp(2.5rem,11vw,3.5rem); margin-bottom: 12px; }
   .temple-journey__final span { max-width: 265px; margin: auto; font-size: 1.05rem; }
+  .temple-journey__final small { font-size: 9px; line-height: 1.5; letter-spacing: .07em; margin-top: 14px; }
   .temple-journey__controls { bottom: 56px; }
   .temple-journey__hint { bottom: 23px; font-size: 8px; }
 }
 @media (max-height: 650px) and (max-width: 700px) {
   .temple-journey__copy { bottom: 20%; }
-  .temple-journey__copy--4 { top: 64%; }
+  .temple-journey__copy--5 { top: 64%; }
   .temple-journey__final { top: 57%; }
 }
 @media (prefers-reduced-motion: reduce) {

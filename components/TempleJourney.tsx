@@ -7,14 +7,16 @@ import "@/app/sv-templates/temple-journey.css";
 const views = [
   { image: "/images/concepts/temple-passage.webp", name: "approach" },
   { image: "/images/concepts/temple-gate-v2.webp", name: "gate" },
+  { image: "/images/concepts/temple-inner-hall.webp", name: "hall" },
   { image: "/images/concepts/temple-shrine.webp", name: "shrine" },
   { image: "/images/concepts/temple-feet-card-v2.webp", name: "feet" },
 ] as const;
-const phases = [0, 0, 0, 1, 2, 3] as const;
+const phases = [0, 0, 0, 1, 2, 3, 4] as const;
 const cameras = [
   { scale: 1, x: "0%" }, { scale: 1.34, x: "-5%" },
   { scale: 1.82, x: "-13%" }, { scale: 1, x: "0%" },
-  { scale: 1.1, x: "0%" }, { scale: 1, x: "0%" },
+  { scale: 1.06, x: "0%" }, { scale: 1.1, x: "0%" },
+  { scale: 1, x: "0%" },
 ] as const;
 const lastStep = phases.length - 1;
 
@@ -26,7 +28,7 @@ export default function TempleJourney({ invitation }: { invitation: Invitation }
   const [step, setStep] = useState(0);
   const phase = phases[step];
   const camera = cameras[step];
-  const activeEvent = step >= 1 && step <= 3 ? invitation.events?.[step - 1] : undefined;
+  const activeEvent = step >= 1 && step <= 5 ? invitation.events?.[step - 1] : undefined;
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -109,7 +111,8 @@ export default function TempleJourney({ invitation }: { invitation: Invitation }
       {step === 0 && <>
         <p className="temple-journey__eyebrow">WITH THE BLESSINGS OF SHRI RAM</p>
         <h1>A journey to<br /><em>our wedding</em></h1>
-        <p>Come closer with every swipe.</p>
+        <p>{invitation.dateLabel}</p>
+        <span className="temple-journey__detail">{invitation.venueLabel}</span>
       </>}
       {activeEvent && <>
         <p className="temple-journey__eyebrow">THE CELEBRATIONS · {String(step).padStart(2, "0")}</p>
@@ -117,18 +120,13 @@ export default function TempleJourney({ invitation }: { invitation: Invitation }
         <p>{activeEvent.description}</p>
         <span className="temple-journey__detail">{activeEvent.detail ?? "Details to follow"}</span>
       </>}
-      {step === 4 && <>
-        <p className="temple-journey__eyebrow">WHERE WE CELEBRATE</p>
-        <h1>The venue</h1>
-        <p>{invitation.venueLabel ?? "Venue details coming soon"}</p>
-        <span className="temple-journey__detail">{invitation.dateLabel ?? "Date to be announced"}</span>
-      </>}
     </div>}
 
     {step === lastStep && <div className="temple-journey__final" aria-live="polite">
       <p>WITH THE BLESSINGS OF OUR FAMILIES</p>
       <h1>{invitation.bride} <em>&amp;</em> {invitation.groom}</h1>
       <span>warmly welcome you to their wedding celebration</span>
+      <small>{invitation.dateLabel}<br />{invitation.venueLabel}</small>
     </div>}
 
     <div className="temple-journey__controls" aria-label="Journey controls">
