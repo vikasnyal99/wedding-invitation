@@ -78,6 +78,6 @@ export default function AnimatedSample({ concept, invitation }: { concept: "temp
         </div>
       </section>
     </>}
-    <InvitationSections invitation={couple} template={concept} />
+    {concept === "garden" && <InvitationSections invitation={couple} template={concept} />}
   </main>;
 }
