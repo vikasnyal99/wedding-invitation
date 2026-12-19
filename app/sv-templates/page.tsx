@@ -3,7 +3,7 @@ import "./samples.css";
 
 export const metadata: Metadata = {
   title: "Wedding invitation style samples | Vediho",
-  description: "Five visual directions for the Shikha and Vedant invitation, shown for desktop and mobile.",
+  description: "Six visual directions for the Shikha and Vedant invitation, shown for desktop and mobile.",
 };
 
 const concepts = [
@@ -11,8 +11,8 @@ const concepts = [
     id: "temple",
     number: "01",
     title: "The Temple Passage",
-    note: "A cinematic entrance with carved architecture, warm light and a scroll journey toward the ceremony.",
-    motion: "On scroll: archway depth, bells sway, camera travels through the entrance.",
+    note: "A cinematic entrance with carved architecture, warm light and a swipe journey toward the ceremony.",
+    motion: "On each swipe: the camera moves closer through the temple.",
   },
   {
     id: "garden",
@@ -42,6 +42,13 @@ const concepts = [
     note: "A romantic garden invitation with a soft floral reveal, fine details and a more editorial look.",
     motion: "On tap: silk panels part, flowers drift, and the invitation settles into view.",
   },
+  {
+    id: "pahadi",
+    number: "06",
+    title: "The Pahadi Wedding",
+    note: "A journey through the family’s Uttarakhand village temple, from the mountain path to its colourful stone doorway.",
+    motion: "On swipe or scroll: approach the terrace, cross the porch and arrive at the gate as each celebration is revealed.",
+  },
 ];
 
 function InvitationFrame({ concept, mobile = false }: { concept: string; mobile?: boolean }) {
@@ -60,6 +67,12 @@ function InvitationFrame({ concept, mobile = false }: { concept: string; mobile?
         <h3>Shikha <em>&</em> Vedant</h3>
         <p>The beginning of our forever</p>
         <span className="sample-frame__cta">ENTER THE CELEBRATION</span>
+      </div>}
+      {concept === "pahadi" && <div className="sample-frame__copy sample-frame__copy--pahadi">
+        <span className="sample-frame__eyebrow">FROM OUR HILLS, WITH LOVE</span>
+        <h3>Shikha <em>&</em> Vedant</h3>
+        <p>A celebration rooted in home</p>
+        <span className="sample-frame__cta">WALK TOWARD THE TEMPLE</span>
       </div>}
       {concept === "garden" && <div className="sample-frame__copy sample-frame__copy--garden">
         <span className="sample-frame__eyebrow">A LOVE STORY IN FULL BLOOM</span>
@@ -81,7 +94,7 @@ function InvitationFrame({ concept, mobile = false }: { concept: string; mobile?
         <p>{concept === "storybook" ? "Every love story begins somewhere." : "A celebration written in the stars."}</p>
         <span className="sample-frame__cta">{concept === "storybook" ? "OPEN OUR STORY" : "UNTIE THE INVITATION"}</span>
       </div>}
-      <div className="sample-frame__bottomline"><span>AN INVITATION TO REMEMBER</span><span>SCROLL TO DISCOVER ↓</span></div>
+      <div className="sample-frame__bottomline"><span>AN INVITATION TO REMEMBER</span><span>{concept === "pahadi" ? "SWIPE TO EXPLORE ↓" : "SCROLL TO DISCOVER ↓"}</span></div>
     </div>
   );
 }
@@ -92,8 +105,8 @@ export default function SamplesPage() {
       <div className="samples-header__brand">VEDIHO <span>✦</span> INVITATIONS</div>
       <div className="samples-header__content">
         <p className="samples-kicker">VISUAL DIRECTION STUDY · SHIKHA & VEDANT</p>
-        <h1>Five ways to begin<br /><em>a celebration.</em></h1>
-        <p>Explore five complete invitation templates on desktop or mobile. Their names and wedding details are sample content until a style is selected.</p>
+        <h1>Six ways to begin<br /><em>a celebration.</em></h1>
+        <p>Explore six invitation templates on desktop or mobile, now with Shikha and Vedant’s wedding details.</p>
       </div>
       <nav aria-label="Jump to a style">
         {concepts.map((c) => <a key={c.id} href={`#${c.id}`}>{c.number} &nbsp; {c.title}</a>)}
@@ -109,6 +122,6 @@ export default function SamplesPage() {
         <div className="concept__phone"><span className="concept__label">MOBILE VIEW</span><div className="concept__phone-shell"><InvitationFrame concept={concept.id} mobile /></div></div>
       </div>
     </section>)}
-    <footer className="samples-footer">FIVE COMPLETE TEMPLATE PREVIEWS · NO FINAL DESIGN SELECTED</footer>
+    <footer className="samples-footer">SIX TEMPLATE PREVIEWS · NO FINAL DESIGN SELECTED</footer>
   </main>;
 }

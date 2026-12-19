@@ -3,7 +3,7 @@ export type Invitation = {
   bride: string;
   groom: string;
   subtitle: string;
-  template?: "temple" | "garden" | "heirloom" | "storybook" | "lavender";
+  template?: "temple" | "garden" | "heirloom" | "storybook" | "lavender" | "pahadi";
   story?: string;
   dateLabel?: string;
   venueLabel?: string;

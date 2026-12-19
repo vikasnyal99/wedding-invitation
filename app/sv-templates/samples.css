@@ -22,3 +22,12 @@
 .sample-frame--mobile .sample-frame__copy--new{top:19%}
 .sample-frame--mobile .sample-frame__copy--new .sample-frame__flourish{font-size:24px;margin:12px auto}
 .sample-frame--mobile.sample-frame--storybook .sample-frame__art,.sample-frame--mobile.sample-frame--lavender .sample-frame__art{background-position:center}
+.sample-frame--pahadi .sample-frame__art{background-image:url('/images/concepts/pahadi-wide.webp');background-position:54% center}
+.sample-frame--pahadi .sample-frame__shade{background:linear-gradient(90deg,#101917a0,transparent 70%),linear-gradient(180deg,#14201b69,transparent 45%,#0b1614b8)}
+.sample-frame__copy--pahadi{top:31%;left:7%;right:auto;width:46%;text-align:left;text-shadow:0 3px 19px #0a1814}
+.sample-frame__copy--pahadi h3{font-size:clamp(42px,5vw,78px)!important;line-height:.9}
+.sample-frame__copy--pahadi .sample-frame__cta{border-radius:2px}
+.sample-frame--mobile.sample-frame--pahadi .sample-frame__art{background-position:55% center}
+.sample-frame--mobile .sample-frame__copy--pahadi{top:13%;left:7%;right:7%;width:auto;text-align:center}
+.sample-frame--mobile .sample-frame__copy--pahadi h3{font-size:39px!important}
+.sample-frame--mobile .sample-frame__copy--pahadi p{font-size:16px}
