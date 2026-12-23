@@ -4,7 +4,7 @@ A reusable Next.js website for premium Indian wedding invitations. The Shikha an
 
 The current preview is deployed at [invitation.vediho.com/sv-templates](https://invitation.vediho.com/sv-templates).
 
-## Preview the five templates
+## Preview the six templates
 
 Run `npm install` and `npm run dev` in this directory, then open `http://localhost:3000/sv-templates`.
 
@@ -13,20 +13,22 @@ Run `npm install` and `npm run dev` in this directory, then open `http://localho
 - `/sv-templates/heirloom` — a wax seal, ribbon, and unfolding paper invitation.
 - `/sv-templates/storybook` — turning pages and an illustrated palace story.
 - `/sv-templates/lavender` — an untied bow, unfolding cover, and lavender garden.
+- `/sv-templates/pahadi` — a gesture-led journey toward an Uttarakhand village temple.
 
-Each route includes a complete responsive sample: opening, story, celebrations, visual moments, venue, and RSVP preview. The preview names and details come from `lib/invitations.ts`; there is no published couple-specific invitation yet.
+Each route is responsive. Temple and Pahadi present the invitation in a single gesture-driven journey; the other four include opening interactions and lower invitation sections. Shared preview names and event details come from `lib/invitations.ts`; there is no published couple-specific invitation yet.
 
-The dates, venue, event details, and story text are placeholders until the client supplies approved information. The RSVP preview does not collect guest responses. Production RSVP storage, maps, media, and final content will be added once requirements are confirmed.
+The dates, venue and event details are based on the supplied wedding card and the user's corrections. The story text and some presentation copy remain samples. The RSVP preview does not collect guest responses. Production RSVP storage, maps, media and final copy can be added when their requirements are confirmed.
 
 ## Project structure
 
 - `lib/invitations.ts`: preview names and sample content; later, approved couple content.
-- `components/AnimatedSample.tsx`: Temple and Garden opening experiences.
+- `components/TempleJourney.tsx` and `components/PahadiJourney.tsx`: gesture-driven temple invitations.
+- `components/AnimatedSample.tsx`: Garden opening and Temple route selection.
 - `components/NewSample.tsx`: Heirloom, Storybook, and Lavender openings.
 - `components/InvitationSections.tsx`: responsive invitation sections shared across templates.
 - `app/sv-templates/`: Shikha and Vedant's comparison gallery and template preview routes.
 
-The five styles share a content model, but their colours, card shapes, framing, and animation differ. Motion respects reduced-motion settings.
+The six styles share preview content, but their colours, card shapes, framing and animation differ. See [`CLAUDE.md`](CLAUDE.md) for the full project and deployment handoff.
 
 ## Deployment
 
