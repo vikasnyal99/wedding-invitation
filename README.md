@@ -4,32 +4,27 @@ A reusable Next.js website for premium Indian wedding invitations. The Shikha an
 
 The current preview is deployed at [invitation.vediho.com/sv-templates](https://invitation.vediho.com/sv-templates).
 
-## Preview the six templates
+## Preview the three Pahadi directions
 
-Run `npm install` and `npm run dev` in this directory, then open `http://localhost:3000/sv-templates`.
+The couple chose the Pahadi (village temple) style; the other five templates were removed. Run `npm install` and `npm run dev`, then open `http://localhost:3000/sv-templates`.
 
-- `/sv-templates/temple` — a scroll-led temple entrance and warm architectural invitation.
-- `/sv-templates/garden` — a floral mandap journey and romantic garden invitation.
-- `/sv-templates/heirloom` — a wax seal, ribbon, and unfolding paper invitation.
-- `/sv-templates/storybook` — turning pages and an illustrated palace story.
-- `/sv-templates/lavender` — an untied bow, unfolding cover, and lavender garden.
-- `/sv-templates/pahadi` — a gesture-led journey toward an Uttarakhand village temple.
+- `/sv-templates/pahadi` — **Pahadi Yatra**: one continuous scroll-driven walk from the hills to the temple door.
+- `/sv-templates/pahadi-kahani` — **Pahadi Kahani**: an editorial parallax story on warm paper; the names stand behind the temple.
+- `/sv-templates/pahadi-raat` — **Pahadi Deepotsav**: the same temple by night, a sideways lamp-lit chapter track and a diya-lighting finale.
 
-Each route is responsive. Temple and Pahadi present the invitation in a single gesture-driven journey; the other four include opening interactions and lower invitation sections. Shared preview names and event details come from `lib/invitations.ts`; there is no published couple-specific invitation yet.
-
-The dates, venue and event details are based on the supplied wedding card and the user's corrections. The story text and some presentation copy remain samples. The RSVP preview does not collect guest responses. Production RSVP storage, maps, media and final copy can be added when their requirements are confirmed.
+Shared names and event details come from `lib/invitations.ts`; there is no published couple-specific invitation yet. Dates, venue and events follow the wedding card and the user's corrections; the closing message is sample copy.
 
 ## Project structure
 
-- `lib/invitations.ts`: preview names and sample content; later, approved couple content.
-- `components/TempleJourney.tsx` and `components/PahadiJourney.tsx`: gesture-driven temple invitations, built on the shared engine in `components/journey/`.
-- `components/AnimatedSample.tsx`: Garden opening and Temple route selection.
-- `components/NewSample.tsx`: Heirloom, Storybook, and Lavender openings.
-- `components/InvitationSections.tsx`: responsive invitation sections shared across templates.
-- `app/sv-templates/`: Shikha and Vedant's comparison gallery and template preview routes.
+- `lib/invitations.ts`: preview names and event content.
+- `components/PahadiJourney.tsx` (+ `app/sv-templates/pahadi.css`): Yatra.
+- `components/pahadi/PahadiKahani.tsx`, `components/pahadi/PahadiRaat.tsx` (+ `pahadi-kahani.css`, `pahadi-raat.css`): Kahani and Deepotsav.
+- `components/pahadi/shared.tsx` (+ `pahadi-shared.css`): the scroll-progress hook, the arch-window illustration treatment, Aipan motif, rhododendron branch, marigold toran and diya.
+- `components/journey/JourneyAtmosphere.tsx`: depth-projected particle canvas (`pahadi` daylight, `night` fireflies).
+- `app/sv-templates/page.tsx` (+ `gallery.css`): the three-direction comparison page.
 
-The six styles share preview content, but their colours, card shapes, framing and animation differ. See [`CLAUDE.md`](CLAUDE.md) for the full project and deployment handoff.
+See [`CLAUDE.md`](CLAUDE.md) for the full project and deployment handoff.
 
 ## Deployment
 
-`npm run build` creates a static export in `out/`. The EC2 deployment and reverse proxy layout are documented in [`deploy/README.md`](deploy/README.md). Real RSVP submissions are not enabled in this preview.
+`npm run build` creates a static export in `out/`. The EC2 deployment and reverse proxy layout are documented in [`deploy/README.md`](deploy/README.md).

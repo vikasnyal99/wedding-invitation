@@ -1,0 +1,111 @@
+"use client";
+
+import { useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import type { Invitation } from "@/lib/invitations";
+import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
+import { ArchArt, Diya, eventArt, scenes, useScrollScene } from "@/components/pahadi/shared";
+import "@/app/sv-templates/pahadi-raat.css";
+
+// Backdrops differ from what is shown inside each arch, so no view is shown twice at once.
+const panelScene = [scenes.hills, scenes.terrace, scenes.terrace, scenes.porch, scenes.hills];
+const panelSceneArt: Record<string, string> = { "Baraat Welcome": scenes.porch, Doli: scenes.door };
+
+export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
+  const rootRef = useRef<HTMLElement>(null);
+  const finalRef = useRef<HTMLElement>(null);
+  const speedRef = useRef(0);
+  const [lit, setLit] = useState(0);
+  const events = invitation.events ?? [];
+
+  useScrollScene(rootRef, ({ velocity }) => {
+    speedRef.current = Math.max(-2, Math.min(2, velocity * 1.4));
+    const sp = parseFloat(finalRef.current?.style.getPropertyValue("--sp") || "0");
+    const count = Math.max(0, Math.min(events.length, Math.floor((sp - 0.3) / 0.065)));
+    setLit((previous) => (previous === count ? previous : count));
+  });
+
+  const letters = `${invitation.bride}·${invitation.groom}`.toUpperCase().split("");
+
+  return <main ref={rootRef} className="pahadi-raat" aria-label="Pahadi Deepotsav wedding invitation">
+    <div className="pr-air" aria-hidden="true"><JourneyAtmosphere variant="night" speedRef={speedRef} /></div>
+
+    <nav className="pr-nav" aria-label="Sample navigation">
+      <Link href="/sv-templates">← All styles</Link>
+      <span>DEEPOTSAV <i>✦</i> {invitation.dateLabel?.toUpperCase()}</span>
+    </nav>
+
+    {/* 1 — Night over the hills: giant letters, numbered chapters, the camera pushes in. */}
+    <section className="pr-hero" data-scroll>
+      <div className="pr-hero__sticky">
+        <div className="pr-night pr-hero__scene" style={{ backgroundImage: `url('${scenes.hills}')` }} aria-hidden="true">
+          <span className="pr-glow pr-glow--door" />
+          <span className="pr-glow pr-glow--shrines" />
+        </div>
+        <div className="pr-moon" aria-hidden="true" />
+        <div className="pr-hero__head">
+          <p className="pr-eyebrow">A night of lamps in our village</p>
+          <h1>Where every diya<br /><em>lights the way home.</em></h1>
+        </div>
+        <p className="pr-letters" aria-label={`${invitation.bride} and ${invitation.groom}`}>
+          {letters.map((letter, i) => <span key={i} aria-hidden="true" style={{ "--i": i - (letters.length - 1) / 2 } as CSSProperties}>{letter === "·" ? "✦" : letter}</span>)}
+        </p>
+        <ol className="pr-index" aria-hidden="true">
+          {events.map((event, i) => <li key={event.title}><b>{String(i + 1).padStart(2, "0")}</b>{event.title.replace(" Welcome", "")}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    {/* 2 — The celebrations travel sideways past you, one lamp-lit panel at a time. */}
+    <section className="pr-track" data-scroll style={{ "--panels": events.length } as CSSProperties}>
+      <div className="pr-track__sticky">
+        <div className="pr-track__rail">
+          {events.map((event, index) => {
+            const art = eventArt[event.title];
+            const [day, time] = (event.detail ?? "").split(" · ");
+            return <article key={event.title} className="pr-panel" style={{ "--k": index } as CSSProperties}>
+              <div className="pr-night pr-panel__scene" style={{ backgroundImage: `url('${panelScene[index]}')` }} aria-hidden="true" />
+              <span className="pr-panel__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <div className="pr-panel__copy">
+                <p className="pr-eyebrow">{day}</p>
+                <h2>{event.title}</h2>
+                <p className="pr-panel__body">{event.description}</p>
+                <span className="pr-panel__time">{time}</span>
+              </div>
+              <div className="pr-panel__art">
+                <span className="pr-panel__halo" aria-hidden="true" />
+                <ArchArt tone="night" src={art?.night ?? panelSceneArt[event.title] ?? scenes.door} alt={art?.alt ?? `${event.title} at the village temple`} className={art ? "" : "is-scene"} />
+                <Diya className="pr-panel__diya pr-panel__diya--l" />
+                <Diya className="pr-panel__diya pr-panel__diya--r" />
+              </div>
+            </article>;
+          })}
+        </div>
+        <div className="pr-track__progress" aria-hidden="true">
+          {events.map((event, i) => <span key={event.title} style={{ "--k": i } as CSSProperties} />)}
+        </div>
+      </div>
+    </section>
+
+    {/* 3 — Deepotsav: one diya for each celebration, then the doorway glows. */}
+    <section ref={finalRef} className="pr-final" data-scroll>
+      <div className="pr-final__sticky">
+        <div className="pr-night pr-final__door" style={{ backgroundImage: `url('${scenes.door}')` }} aria-hidden="true">
+          <span className="pr-glow pr-glow--doorway" style={{ opacity: lit / Math.max(1, events.length) }} />
+        </div>
+        <ul className="pr-diyas" aria-label="The celebrations">
+          {events.map((event, i) => <li key={event.title} className={i < lit ? "is-lit" : ""}>
+            <Diya lit={i < lit} />
+            <span>{event.title.replace(" Welcome", "")}</span>
+          </li>)}
+        </ul>
+        <div className={`pr-final__card ${lit >= events.length ? "is-open" : ""}`}>
+          <p className="pr-eyebrow">With the blessings of our families</p>
+          <h2>{invitation.bride} <em>&amp;</em> {invitation.groom}</h2>
+          <p className="pr-final__message">Our hills, our families and our hearts are ready. Come, walk these last steps with us and bless our new beginning.</p>
+          <p className="pr-final__when">{invitation.dateLabel} · {invitation.venueLabel}</p>
+        </div>
+      </div>
+    </section>
+  </main>;
+}

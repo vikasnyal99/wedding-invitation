@@ -131,58 +131,70 @@
   text-shadow: none;
 }
 
-/* Illustrations hang along the path like framed paintings, swinging gently as you pass. */
+/* Illustrations appear through a temple-door arch whose edges melt into the scene. */
 .pj-art {
+  --draw: var(--v);
   position: absolute;
-  margin: 0;
-  right: clamp(48px, 8vw, 150px);
+  right: clamp(110px, 11vw, 210px);
   top: 50%;
-  width: min(29vw, 52svh, 440px);
-  transform-origin: 50% -40%;
+  width: min(30vw, 60svh, 470px);
   opacity: var(--v);
   transform:
-    translate3d(0, calc(-50% + var(--t) * -11vh + (1 - var(--v)) * 7vh), 0)
-    rotate(calc(var(--t) * -3deg + (1 - var(--v)) * 4deg))
-    scale(calc(.9 + var(--v) * .1));
+    translate3d(0, calc(-50% + var(--t) * -9vh + (1 - var(--v)) * 6vh), 0)
+    scale(calc(.94 + var(--v) * .06));
+  filter: drop-shadow(0 30px 50px #050c0a73);
 }
-.pj-art::before {
+.pj-art::after {
+  /* Mist pooling at the foot of the arch grounds it in the scene. */
   content: "";
   position: absolute;
-  left: 22%;
-  right: 22%;
-  bottom: calc(100% - 6px);
-  height: 100vh;
-  border-left: 1px solid #f6dfb07a;
-  border-right: 1px solid #f6dfb07a;
+  left: -18%;
+  right: -18%;
+  bottom: -10%;
+  height: 34%;
+  background: radial-gradient(ellipse 50% 50% at 50% 60%, #dfe6d666, transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
 }
-.pj-art__frame {
-  position: relative;
-  padding: 11px;
-  border-radius: 4px;
-  background:
-    repeating-linear-gradient(115deg, #ffffff06 0 2px, transparent 2px 5px),
-    var(--geru);
-  box-shadow: 0 34px 70px #050907a6, 0 6px 16px #00000059;
-}
-.pj-art__frame::before { content: ""; position: absolute; inset: 5px; border: 1.5px solid var(--rice); border-radius: 2px; pointer-events: none; }
-.pj-art__frame img { position: relative; display: block; width: 100%; aspect-ratio: 1122 / 1402; height: auto; object-fit: cover; border-radius: 1px; box-shadow: inset 0 0 0 1px #00000030; }
-.pj-art__corner { position: absolute; z-index: 2; width: 38px; height: 38px; color: var(--rice); border-radius: 50%; background: radial-gradient(circle, var(--geru) 58%, transparent 60%); }
-.pj-art__corner--tl { top: -12px; left: -12px; }
-.pj-art__corner--br { bottom: -12px; right: -12px; }
-.pj-art figcaption {
+
+/* Foreground rhododendron branches part as the walk begins. */
+.pj-fg { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.pj-fg__branch {
   position: absolute;
-  left: 50%;
-  bottom: -15px;
-  transform: translateX(-50%);
-  padding: 6px 16px 5px;
-  border-radius: 30px;
-  background: var(--rice);
-  color: #7a2a1b;
-  font: italic 500 1.05rem/1 var(--font-display);
-  letter-spacing: .02em;
-  box-shadow: 0 6px 16px #0000004d;
-  white-space: nowrap;
+  top: -6%;
+  width: min(36vw, 520px);
+  /* Out-of-focus foreground: darker and softer than the painted scene. */
+  filter: blur(5px) brightness(.62) saturate(.85);
+  opacity: calc(.92 - min(var(--p) * 5, 1));
 }
+.pj-fg__branch--left { left: -10%; top: -12%; transform: translate3d(calc(min(var(--p) * 5, 1) * -55%), calc(min(var(--p) * 5, 1) * -25%), 0) scale(calc(1 + min(var(--p) * 5, 1) * .6)); transform-origin: 0 0; }
+.pj-fg__branch--right { right: -12%; top: -16%; transform: translate3d(calc(min(var(--p) * 5, 1) * 55%), calc(min(var(--p) * 5, 1) * -25%), 0) scale(calc(1 + min(var(--p) * 5, 1) * .6)); transform-origin: 100% 0; }
+
+/* A marigold toran drops across the doorway at the end of the walk. */
+.pj-toran {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  width: 104%;
+  height: clamp(70px, 11vw, 130px);
+  transform: translate3d(0, calc((1 - var(--v)) * -110%), 0);
+  filter: drop-shadow(0 10px 12px #0000004d);
+}
+
+/* Desktop: a winding hill path that draws itself as you walk. */
+.pj-path { position: absolute; z-index: 8; right: clamp(30px, 3vw, 56px); top: 15%; bottom: 17%; width: 64px; }
+.pj-path svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pj-path__trail, .pj-path__walked { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.pj-path__walked { vector-effect: none; stroke-width: 4.5 !important; }
+.pj-path__trail { stroke: #fff3d455; stroke-width: 1.5px; stroke-dasharray: 2 5; }
+.pj-path__walked { stroke: #f2c47f; stroke-width: 2.5px; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p)); filter: drop-shadow(0 0 4px #f2c47f99); }
+.pj-path__stop { position: absolute; display: flex; align-items: center; gap: 10px; padding: 4px; margin: -9px 0 0 -9px; border: 0; background: none; color: #fff7e6; cursor: pointer; flex-direction: row-reverse; transform: translateX(calc(-100% + 18px)); font: 600 9.5px var(--font-body), Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 2px 10px #0b140c; }
+.pj-path__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #fff2d6; background: #1b2422; transition: background .4s ease, transform .4s ease, box-shadow .4s ease; }
+.pj-path__stop.is-done .pj-path__dot { background: #f2c47f; border-color: #f2c47f; }
+.pj-path__stop.is-active .pj-path__dot { background: #ffe2a8; border-color: #ffe2a8; transform: scale(1.35); box-shadow: 0 0 14px #f2c47f; }
+.pj-path__label { opacity: 0; transform: translateX(6px); transition: opacity .4s ease, transform .4s ease; white-space: nowrap; }
+.pj-path__stop.is-active .pj-path__label, .pj-path:hover .pj-path__label { opacity: 1; transform: none; }
+.pj-path__stop:focus-visible { outline: 2px solid #fff4d4; outline-offset: 2px; border-radius: 20px; }
 
 /* ---------- Final: an Aipan-bordered card on geru, in front of the glowing door ---------- */
 .pj-final {
@@ -283,15 +295,12 @@
   .pj-chapter.has-art .pj-copy { bottom: calc(100px + env(safe-area-inset-bottom)); }
   .pj-chapter.has-art .pj-copy h2 { font-size: clamp(2.7rem, 11.5vw, 3.6rem); }
   .pj-chapter.has-art .pj-body { font-size: clamp(1rem, 4.4vw, 1.2rem); }
-  .pj-art { right: auto; left: 50%; top: calc(74px + env(safe-area-inset-top)); width: min(64vw, 37svh); transform-origin: 50% -30%;
-    transform:
-      translate3d(-50%, calc(var(--t) * -6vh + (1 - var(--v)) * 5vh), 0)
-      rotate(calc(var(--t) * -3deg + (1 - var(--v)) * 4deg))
-      scale(calc(.9 + var(--v) * .1)); }
-  .pj-art__frame { padding: 8px; }
-  .pj-art__corner { width: 30px; height: 30px; }
-  .pj-art figcaption { display: none; }
-
+  .pj-art { right: auto; left: 50%; top: calc(70px + env(safe-area-inset-top)); width: min(66vw, 40svh);
+    transform: translate3d(-50%, calc(var(--t) * -5vh + (1 - var(--v)) * 4vh), 0) scale(calc(.94 + var(--v) * .06)); }
+  .pj-fg__branch { width: 78vw; top: -3%; }
+  .pj-fg__branch--right { top: -6%; }
+  .pj-path { display: none; }
+  .pj-rail { display: flex; }
   .pj-final { left: 50%; top: auto; bottom: calc(96px + env(safe-area-inset-bottom)); width: min(88%, 380px); padding: 10px;
     transform: translate3d(-50%, calc((1 - var(--v)) * 50px), 0) scale(calc(.95 + var(--v) * .05)); }
   .pj-final__inner { padding: 22px 18px; }
@@ -312,7 +321,7 @@
   .pj-hint { bottom: calc(96px + env(safe-area-inset-bottom)); font-size: 8.5px; letter-spacing: .17em; }
 }
 @media (max-width: 700px) and (max-height: 720px) {
-  .pj-art { width: min(56vw, 33svh); top: 66px; }
+  .pj-art { width: min(56vw, 36svh); top: 62px; }
   .pj-chapter.has-art .pj-body { display: none; }
   .pj-chapter.has-art .pj-copy h2 { font-size: 2.6rem; }
   .pj-copy h1, .pj-copy h2 { font-size: clamp(2.6rem, 11vw, 3.3rem); }
@@ -324,13 +333,13 @@
   .pj-final { transform: translate3d(0, calc(-52% + (1 - var(--v)) * 60px), 0) rotate(calc((1 - var(--v)) * -2deg)) scale(calc(.94 + var(--v) * .06)); }
   .pj-copy { bottom: 17%; }
   .pj-copy h1, .pj-copy h2 { font-size: clamp(2.8rem, 4.6vw, 4.6rem); }
-  .pj-art { width: min(26vw, 56svh); }
+  .pj-art { width: min(26vw, 62svh); }
   .pj-final__mark, .pj-final__events { display: none; }
   .pj-final__inner { padding: 18px 22px; }
 }
 @media (min-width: 701px) and (max-width: 1000px) {
   .pj-copy { width: 44vw; }
-  .pj-art { width: min(36vw, 48svh); right: 5vw; }
+  .pj-art { width: min(36vw, 52svh); right: 92px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -338,3 +347,5 @@
   .pj-veil { display: none; }
   .pj-copy { filter: none; }
 }
+
+@media (min-width: 701px) { .pahadi-journey .pj-rail { display: none; } }

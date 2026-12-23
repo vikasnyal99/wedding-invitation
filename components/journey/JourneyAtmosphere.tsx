@@ -3,7 +3,7 @@
 import { useEffect, useRef, type RefObject } from "react";
 import "@/app/sv-templates/journey.css";
 
-type Variant = "temple" | "pahadi";
+type Variant = "pahadi" | "night";
 
 type Particle = {
   kind: "petal" | "mote" | "leaf";
@@ -15,15 +15,15 @@ type Particle = {
 type Bird = { x: number; y: number; speed: number; size: number; phase: number };
 
 const palettes: Record<Variant, { petals: string[]; motes: string[]; leaves: string[] }> = {
-  temple: {
-    petals: ["#f39a1e", "#f7b52c", "#ffcd4a", "#e8752a", "#c92f3f", "#fff3dc"],
-    motes: ["#ffe2a0", "#ffd27a", "#fff1cf"],
-    leaves: [],
-  },
   pahadi: {
     petals: ["#f5c55a", "#e6893a", "#d84a3a"],
     motes: ["#ffe6b0", "#fff3d8", "#f8d58c"],
     leaves: ["#7f9a3b", "#b08a2c", "#a7b84f", "#c46d2c"],
+  },
+  night: {
+    petals: ["#f2a541", "#e86a2c"],
+    motes: ["#ffd27a", "#ffe9a8", "#ffb347", "#d8f27a"],
+    leaves: [],
   },
 };
 
@@ -65,8 +65,8 @@ export default function JourneyAtmosphere({ variant, rushKey = 0, direction = 1,
 
     const spawn = (p: Partial<Particle> = {}, far = false): Particle => {
       const roll = Math.random();
-      const kind: Particle["kind"] = variant === "temple"
-        ? roll < 0.55 ? "petal" : "mote"
+      const kind: Particle["kind"] = variant === "night"
+        ? roll < 0.9 ? "mote" : "petal"
         : roll < 0.62 ? "mote" : roll < 0.84 ? "leaf" : "petal";
       const color = kind === "petal" ? pick(palette.petals) : kind === "leaf" ? pick(palette.leaves) : pick(palette.motes);
       return {
@@ -74,14 +74,14 @@ export default function JourneyAtmosphere({ variant, rushKey = 0, direction = 1,
         x: random(-1.25, 1.25),
         y: random(-1.15, 1.15),
         z: far ? random(FAR * 0.75, FAR) : random(NEAR + 0.25, FAR),
-        size: kind === "mote" ? random(1.2, 2.8) : random(6, 12),
+        size: kind === "mote" ? (variant === "night" ? random(1.6, 3.6) : random(1.2, 2.8)) : random(6, 12),
         spin: random(0, Math.PI * 2),
         spinSpeed: random(-2.2, 2.2),
         sway: random(0, Math.PI * 2),
         swaySpeed: random(0.5, 1.4),
         fall: kind === "mote" ? random(-0.018, 0.02) : random(0.045, 0.11),
         color,
-        alpha: kind === "mote" ? random(0.35, 0.85) : random(0.75, 1),
+        alpha: kind === "mote" ? random(0.35, 0.9) : random(0.75, 1),
         ...p,
       };
     };
@@ -200,7 +200,7 @@ export default function JourneyAtmosphere({ variant, rushKey = 0, direction = 1,
         }
         const depthFade = Math.min(1, (FAR - p.z) / 0.8) * Math.min(1, (p.z - NEAR) / 0.18);
         const alpha = p.alpha * depthFade;
-        if (p.kind === "mote") drawMote(p, sx, sy, scale, alpha, 0.65 + Math.sin(now / 600 + p.sway * 3) * 0.35);
+        if (p.kind === "mote") drawMote(p, sx, sy, scale, alpha, variant === "night" ? Math.max(0, Math.sin(now / 520 + p.sway * 5)) ** 2 : 0.65 + Math.sin(now / 600 + p.sway * 3) * 0.35);
         else drawPetal(p, sx, sy, scale, alpha);
       }
 

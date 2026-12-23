@@ -1,26 +1,31 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import AnimatedSample from "@/components/AnimatedSample";
-import NewSample from "@/components/NewSample";
 import PahadiJourney from "@/components/PahadiJourney";
+import PahadiKahani from "@/components/pahadi/PahadiKahani";
+import PahadiRaat from "@/components/pahadi/PahadiRaat";
 import { previewInvitation } from "@/lib/invitations";
 
-const concepts = ["temple", "garden", "heirloom", "storybook", "lavender", "pahadi"] as const;
-type Concept = (typeof concepts)[number];
+const variants = {
+  pahadi: "Pahadi Yatra",
+  "pahadi-kahani": "Pahadi Kahani",
+  "pahadi-raat": "Pahadi Deepotsav",
+} as const;
+type Variant = keyof typeof variants;
 
 export function generateStaticParams() {
-  return concepts.map((concept) => ({ concept }));
+  return Object.keys(variants).map((concept) => ({ concept }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ concept: string }> }): Promise<Metadata> {
   const { concept } = await params;
-  return { title: `${concept[0]?.toUpperCase()}${concept.slice(1)} animation sample | Vediho` };
+  const name = variants[concept as Variant] ?? "Pahadi wedding";
+  return { title: `${name} · Shikha & Vedant | Vediho`, description: "A Pahadi wedding invitation for Shikha and Vedant, 23–24 February 2027." };
 }
 
 export default async function ConceptPage({ params }: { params: Promise<{ concept: string }> }) {
   const { concept } = await params;
-  if (!concepts.includes(concept as Concept)) notFound();
-  if (concept === "pahadi") return <PahadiJourney invitation={previewInvitation} />;
-  if (concept === "heirloom" || concept === "storybook" || concept === "lavender") return <NewSample concept={concept} />;
-  return <AnimatedSample concept={concept as "temple" | "garden"} />;
+  if (!(concept in variants)) notFound();
+  if (concept === "pahadi-kahani") return <PahadiKahani invitation={previewInvitation} />;
+  if (concept === "pahadi-raat") return <PahadiRaat invitation={previewInvitation} />;
+  return <PahadiJourney invitation={previewInvitation} />;
 }

@@ -1,0 +1,47 @@
+/* ---------- Illustration seen through the temple doorway ---------- */
+.arch-art {
+  --draw: 1;
+  position: relative;
+  margin: 0;
+  aspect-ratio: 100 / 125;
+}
+.arch-art__window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Arch-shaped window whose edges dissolve softly into the scene. */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.4'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M8 117V48A42 38 0 0 1 92 48V117Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='2.4'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M8 117V48A42 38 0 0 1 92 48V117Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.arch-art__window img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* Light from the scene falls across the painting so it shares the same sun. */
+.arch-art__light { position: absolute; inset: 0; mix-blend-mode: soft-light; background: radial-gradient(ellipse 90% 70% at 70% 8%, #ffe6b0cc, transparent 60%), linear-gradient(180deg, transparent 55%, #3b2a1a99); }
+.arch-art--night .arch-art__light { mix-blend-mode: normal; background: radial-gradient(ellipse 70% 55% at 50% 62%, #ffb45a40, transparent 70%), radial-gradient(ellipse 100% 80% at 50% 50%, transparent 45%, #07101cb3); }
+.arch-art__grain {
+  position: absolute;
+  inset: 0;
+  opacity: .28;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* The doorway's painted bands, drawn on as the painting arrives. */
+.arch-art__bands { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; -webkit-mask: linear-gradient(180deg, #000 55%, transparent 98%); mask: linear-gradient(180deg, #000 55%, transparent 98%); }
+.arch-art__band { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw)); }
+.arch-art__band--blue { stroke: #3c5fae; stroke-width: .8; opacity: .85; }
+.arch-art__band--red { stroke: #c93a2c; stroke-width: .8; opacity: .9; }
+.arch-art__band--gold { stroke: #f0b840; stroke-width: .55; opacity: .95; }
+.arch-art--night .arch-art__band { opacity: .55; }
+.arch-art--night .arch-art__band--gold { opacity: .9; filter: drop-shadow(0 0 4px #ffb64a); }
+
+/* ---------- Diya ---------- */
+.diya { overflow: visible; }
+.diya .diya__glow, .diya .diya__flame, .diya .diya__flame-core { opacity: 0; transition: opacity .6s ease; }
+.diya--lit .diya__glow, .diya--lit .diya__flame, .diya--lit .diya__flame-core { opacity: 1; }
+.diya--lit .diya__flame { transform-origin: 40px 44px; animation: diya-flicker 1.6s ease-in-out infinite; }
+.diya--lit .diya__glow { animation: diya-glow 2.2s ease-in-out infinite; }
+@keyframes diya-flicker { 0%, 100% { transform: scale(1, 1) rotate(0); } 30% { transform: scale(.92, 1.08) rotate(-3deg); } 60% { transform: scale(1.05, .95) rotate(2deg); } }
+@keyframes diya-glow { 0%, 100% { opacity: .9; } 50% { opacity: .65; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .diya--lit .diya__flame, .diya--lit .diya__glow { animation: none; }
+}

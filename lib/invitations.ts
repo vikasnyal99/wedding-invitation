@@ -3,7 +3,7 @@ export type Invitation = {
   bride: string;
   groom: string;
   subtitle: string;
-  template?: "temple" | "garden" | "heirloom" | "storybook" | "lavender" | "pahadi";
+  template?: "pahadi" | "pahadi-kahani" | "pahadi-raat";
   story?: string;
   dateLabel?: string;
   venueLabel?: string;
@@ -16,7 +16,7 @@ export const previewInvitation: Invitation = {
   bride: "Shikha",
   groom: "Vedant",
   subtitle: "Together with our families, we invite you to celebrate our wedding.",
-  template: "temple",
+  template: "pahadi",
   story: "Some stories feel written in the stars. Ours has led us here, and the most beautiful part is sharing what comes next with you.",
   dateLabel: "23–24 February 2027",
   venueLabel: "Hotel Jwalpa Palace, Rudraprayag",

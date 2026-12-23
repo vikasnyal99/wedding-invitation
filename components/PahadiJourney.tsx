@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Invitation } from "@/lib/invitations";
 import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
+import { AipanMotif, ArchArt, BuranshBranch, MarigoldToran, eventArt } from "@/components/pahadi/shared";
 import "@/app/sv-templates/pahadi.css";
 
 /** How many screen-heights of scrolling the walk from the hills to the temple door takes. */
@@ -28,15 +29,14 @@ type Chapter = {
   from: number;
   to: number;
   event?: number;
-  art?: { src: string; alt: string };
 };
 
 const chapters: Chapter[] = [
   { id: "welcome", label: "The hills", from: 0, to: 0.07 },
-  { id: "haldi", label: "Haldi", from: 0.12, to: 0.24, event: 0, art: { src: "/images/concepts/pahadi-haldi-couple.webp", alt: "Illustration of the couple laughing as haldi is applied beneath marigold garlands" } },
-  { id: "mehendi", label: "Mehendi", from: 0.33, to: 0.43, event: 1, art: { src: "/images/concepts/pahadi-mehendi-couple.webp", alt: "Illustration of the groom drawing a mehendi heart on the bride's palm" } },
+  { id: "haldi", label: "Haldi", from: 0.12, to: 0.24, event: 0 },
+  { id: "mehendi", label: "Mehendi", from: 0.33, to: 0.43, event: 1 },
   { id: "baraat", label: "Baraat", from: 0.47, to: 0.54, event: 2 },
-  { id: "vivaah", label: "Vivaah", from: 0.61, to: 0.7, event: 3, art: { src: "/images/concepts/pahadi-jaimala-couple.webp", alt: "Illustration of the bride placing the jaimala on the groom" } },
+  { id: "vivaah", label: "Vivaah", from: 0.61, to: 0.7, event: 3 },
   { id: "doli", label: "Doli", from: 0.73, to: 0.79, event: 4 },
   { id: "final", label: "The door", from: 0.87, to: 1.01 },
 ];
@@ -44,20 +44,13 @@ const chapters: Chapter[] = [
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const smooth = (value: number) => value * value * (3 - 2 * value);
 
-function AipanMotif({ className }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 100 100" aria-hidden="true">
-    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-      <circle cx="50" cy="50" r="9" />
-      <circle cx="50" cy="50" r="15" strokeDasharray="0.1 4.2" strokeWidth="2.6" />
-      {Array.from({ length: 8 }, (_, i) => <g key={i} transform={`rotate(${i * 45} 50 50)`}>
-        <path d="M50 34 C43 26 44 15 50 8 C56 15 57 26 50 34Z" />
-        <path d="M50 29 C47 24 47 18 50 14" />
-        <circle cx="50" cy="4" r="1.5" fill="currentColor" stroke="none" />
-      </g>)}
-      {Array.from({ length: 8 }, (_, i) => <circle key={`d${i}`} cx="50" cy="27" r="1.3" fill="currentColor" stroke="none" transform={`rotate(${i * 45 + 22.5} 50 50)`} />)}
-    </g>
-  </svg>;
-}
+// A winding hill path for the desktop progress line (x wanders, y follows the scroll).
+const PATH_POINTS = Array.from({ length: 61 }, (_, i) => {
+  const y = i / 60;
+  return { x: 50 + Math.sin(y * Math.PI * 3.2) * 32 + Math.sin(y * Math.PI * 7) * 6, y };
+});
+const pathX = (y: number) => 50 + Math.sin(y * Math.PI * 3.2) * 32 + Math.sin(y * Math.PI * 7) * 6;
+const PATH_D = PATH_POINTS.map((point, i) => `${i ? "L" : "M"}${point.x.toFixed(2)} ${(point.y * 1000).toFixed(1)}`).join(" ");
 
 export default function PahadiJourney({ invitation }: { invitation: Invitation }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -177,6 +170,10 @@ export default function PahadiJourney({ invitation }: { invitation: Invitation }
       <div className="pj-mist" aria-hidden="true" />
       <div ref={veilRef} className="pj-veil" aria-hidden="true" />
       <JourneyAtmosphere variant="pahadi" speedRef={speedRef} />
+      <div className="pj-fg" aria-hidden="true">
+        <BuranshBranch className="pj-fg__branch pj-fg__branch--left" />
+        <BuranshBranch className="pj-fg__branch pj-fg__branch--right" flip />
+      </div>
       <div className="pj-frame" aria-hidden="true" />
 
       <nav className="pj-nav" aria-label="Sample navigation">
@@ -196,6 +193,7 @@ export default function PahadiJourney({ invitation }: { invitation: Invitation }
           </div>
         </section>;
         if (chapter.id === "final") return <section key={chapter.id} ref={chapterRef(index)} className="pj-chapter pj-chapter--final">
+          <MarigoldToran className="pj-toran" />
           <div className="pj-final">
             <AipanMotif className="pj-final__corner pj-final__corner--tl" />
             <AipanMotif className="pj-final__corner pj-final__corner--tr" />
@@ -213,15 +211,9 @@ export default function PahadiJourney({ invitation }: { invitation: Invitation }
           </div>
         </section>;
         if (!event) return null;
-        return <section key={chapter.id} ref={chapterRef(index)} className={`pj-chapter pj-chapter--${chapter.id} ${chapter.art ? "has-art" : ""}`}>
-          {chapter.art && <figure className="pj-art">
-            <div className="pj-art__frame">
-              <img src={chapter.art.src} alt={chapter.art.alt} decoding="async" fetchPriority={index === 1 ? "high" : "low"} />
-              <AipanMotif className="pj-art__corner pj-art__corner--tl" />
-              <AipanMotif className="pj-art__corner pj-art__corner--br" />
-            </div>
-            <figcaption>{event.title}</figcaption>
-          </figure>}
+        const art = eventArt[event.title];
+        return <section key={chapter.id} ref={chapterRef(index)} className={`pj-chapter pj-chapter--${chapter.id} ${art ? "has-art" : ""}`}>
+          {art && <ArchArt className="pj-art" src={art.warm} alt={art.alt} />}
           <div className="pj-copy">
             <p className="pj-eyebrow">Along the path <b>·</b> {String((chapter.event ?? 0) + 1).padStart(2, "0")} / {String(events.length).padStart(2, "0")}</p>
             <h2>{event.title}</h2>
@@ -231,6 +223,19 @@ export default function PahadiJourney({ invitation }: { invitation: Invitation }
         </section>;
       })}
 
+      <nav className="pj-path" aria-label="Journey chapters along the path">
+        <svg viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path className="pj-path__trail" d={PATH_D} />
+          <path className="pj-path__walked" d={PATH_D} pathLength={1} />
+        </svg>
+        {chapters.map((chapter, index) => {
+          const at = index === chapters.length - 1 ? 0.97 : index === 0 ? 0.03 : (chapter.from + chapter.to) / 2;
+          return <button key={chapter.id} type="button" className={`pj-path__stop ${index === active ? "is-active" : index < active ? "is-done" : ""}`} style={{ top: `${at * 100}%`, left: `${pathX(at)}%` }} onClick={() => goToChapter(index)} aria-current={index === active ? "step" : undefined}>
+            <span className="pj-path__dot" />
+            <span className="pj-path__label">{chapter.label}</span>
+          </button>;
+        })}
+      </nav>
       <nav className="pj-rail" aria-label="Journey chapters">
         <ol>
           {chapters.map((chapter, index) => <li key={chapter.id} className={index === active ? "is-active" : index < active ? "is-done" : ""}>
