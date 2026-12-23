@@ -22,7 +22,7 @@ The dates, venue and event details are based on the supplied wedding card and th
 ## Project structure
 
 - `lib/invitations.ts`: preview names and sample content; later, approved couple content.
-- `components/TempleJourney.tsx` and `components/PahadiJourney.tsx`: gesture-driven temple invitations.
+- `components/TempleJourney.tsx` and `components/PahadiJourney.tsx`: gesture-driven temple invitations, built on the shared engine in `components/journey/`.
 - `components/AnimatedSample.tsx`: Garden opening and Temple route selection.
 - `components/NewSample.tsx`: Heirloom, Storybook, and Lavender openings.
 - `components/InvitationSections.tsx`: responsive invitation sections shared across templates.

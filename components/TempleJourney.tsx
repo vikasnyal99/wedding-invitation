@@ -1,139 +1,98 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Invitation } from "@/lib/invitations";
+import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
+import { useJourney, useLeavingStep } from "@/components/journey/useJourney";
 import "@/app/sv-templates/temple-journey.css";
 
-const views = [
-  { image: "/images/concepts/temple-passage.webp", name: "approach" },
-  { image: "/images/concepts/temple-gate-v2.webp", name: "gate" },
-  { image: "/images/concepts/temple-inner-hall.webp", name: "hall" },
-  { image: "/images/concepts/temple-shrine.webp", name: "shrine" },
-  { image: "/images/concepts/temple-feet-card-v2.webp", name: "feet" },
+// Each scene is a closer camera position on the approach to Shri Ram.
+const scenes = [
+  { name: "approach", image: "/images/concepts/temple-passage.webp" },
+  { name: "gate", image: "/images/concepts/temple-gate-v2.webp" },
+  { name: "portal", image: "/images/concepts/temple-entrance-close.webp" },
+  { name: "hall", image: "/images/concepts/temple-inner-hall.webp" },
+  { name: "shrine", image: "/images/concepts/temple-shrine.webp" },
+  { name: "feet", image: "/images/concepts/temple-feet-card-v2.webp" },
 ] as const;
-const phases = [0, 0, 0, 1, 2, 3, 4] as const;
-const cameras = [
-  { scale: 1, x: "0%" }, { scale: 1.34, x: "-5%" },
-  { scale: 1.82, x: "-13%" }, { scale: 1, x: "0%" },
-  { scale: 1.06, x: "0%" }, { scale: 1.1, x: "0%" },
-  { scale: 1, x: "0%" },
+
+// One entry per gesture: which scene is in view and how far the camera has pushed in.
+const steps = [
+  { scene: 0, scale: 1.04, label: "Welcome" },
+  { scene: 0, scale: 1.42, label: "Haldi" },
+  { scene: 1, scale: 1.06, label: "Mehendi" },
+  { scene: 2, scale: 1.07, label: "Baraat" },
+  { scene: 3, scale: 1.08, label: "Vivaah" },
+  { scene: 4, scale: 1.02, label: "Doli" },
+  { scene: 5, scale: 1.04, label: "Invitation" },
 ] as const;
-const lastStep = phases.length - 1;
 
 export default function TempleJourney({ invitation }: { invitation: Invitation }) {
-  const stepRef = useRef(0);
-  const lockUntil = useRef(0);
-  const lastWheelEvent = useRef(0);
-  const touchStartY = useRef<number | null>(null);
-  const [step, setStep] = useState(0);
-  const phase = phases[step];
-  const camera = cameras[step];
-  const activeEvent = step >= 1 && step <= 5 ? invitation.events?.[step - 1] : undefined;
+  const { stageRef, step, direction, lastStep, go } = useJourney(steps.length);
+  const leaving = useLeavingStep(step);
+  const current = steps[step];
+  const events = invitation.events ?? [];
 
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const move = (direction: number) => {
-      if (Date.now() < lockUntil.current) return;
-      const next = Math.max(0, Math.min(lastStep, stepRef.current + direction));
-      if (next === stepRef.current) return;
-      stepRef.current = next;
-      lockUntil.current = Date.now() + 1050;
-      setStep(next);
-    };
-    const onWheel = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) < 6) return;
-      event.preventDefault();
-      const now = Date.now();
-      const freshGesture = now - lastWheelEvent.current > 340;
-      lastWheelEvent.current = now;
-      if (freshGesture) move(event.deltaY > 0 ? 1 : -1);
-    };
-    const onTouchStart = (event: TouchEvent) => {
-      touchStartY.current = event.touches[0]?.clientY ?? null;
-    };
-    const onTouchMove = (event: TouchEvent) => event.preventDefault();
-    const onTouchEnd = (event: TouchEvent) => {
-      if (touchStartY.current === null) return;
-      const distance = touchStartY.current - (event.changedTouches[0]?.clientY ?? touchStartY.current);
-      touchStartY.current = null;
-      if (Math.abs(distance) >= 42) move(distance > 0 ? 1 : -1);
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      const forward = event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ";
-      const backward = event.key === "ArrowUp" || event.key === "PageUp";
-      if (!forward && !backward) return;
-      event.preventDefault();
-      move(forward ? 1 : -1);
-    };
-
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("touchend", onTouchEnd, { passive: true });
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("touchend", onTouchEnd);
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, []);
-
-  const navigate = (direction: number) => {
-    if (Date.now() < lockUntil.current) return;
-    const next = Math.max(0, Math.min(lastStep, stepRef.current + direction));
-    if (next === stepRef.current) return;
-    stepRef.current = next;
-    lockUntil.current = Date.now() + 1050;
-    setStep(next);
+  const renderCopy = (index: number): ReactNode => {
+    if (index === 0) return <>
+      <p className="tj-eyebrow">With the blessings of Shri Ram</p>
+      <h1>A journey to<br /><em>our wedding</em></h1>
+      <p className="tj-body">{invitation.bride} &amp; {invitation.groom} · {invitation.dateLabel}</p>
+      <span className="tj-detail">{invitation.venueLabel}</span>
+    </>;
+    const event = events[index - 1];
+    if (!event || index === lastStep) return null;
+    return <>
+      <p className="tj-eyebrow">The celebrations <b>·</b> {String(index).padStart(2, "0")} of {String(events.length).padStart(2, "0")}</p>
+      <h1>{event.title}</h1>
+      <p className="tj-body">{event.description}</p>
+      <span className="tj-detail">{event.detail ?? "Details to follow"}</span>
+    </>;
   };
 
-  return <section className="temple-journey" aria-label="Temple wedding invitation">
-    {views.map((view, index) => <div
-      key={view.name}
-      className={`temple-journey__scene temple-journey__scene--${view.name} ${index === phase ? "is-current" : index < phase ? "is-past" : "is-next"}`}
-      style={{
-        backgroundImage: `url('${view.image}')`,
-        "--camera-scale": index === phase ? camera.scale : 1,
-        "--camera-x": index === phase ? camera.x : "0%",
-      } as React.CSSProperties}
-      aria-hidden="true"
-    />)}
-    <div className="temple-journey__shade" aria-hidden="true" />
-    <div className="temple-journey__light" aria-hidden="true" />
-
-    {step < lastStep && <div className={`temple-journey__copy temple-journey__copy--${step}`} key={step} aria-live="polite">
-      {step === 0 && <>
-        <p className="temple-journey__eyebrow">WITH THE BLESSINGS OF SHRI RAM</p>
-        <h1>A journey to<br /><em>our wedding</em></h1>
-        <p>{invitation.dateLabel}</p>
-        <span className="temple-journey__detail">{invitation.venueLabel}</span>
-      </>}
-      {activeEvent && <>
-        <p className="temple-journey__eyebrow">THE CELEBRATIONS · {String(step).padStart(2, "0")}</p>
-        <h1>{activeEvent.title}</h1>
-        <p>{activeEvent.description}</p>
-        <span className="temple-journey__detail">{activeEvent.detail ?? "Details to follow"}</span>
-      </>}
-    </div>}
-
-    {step === lastStep && <div className="temple-journey__final" aria-live="polite">
-      <p>WITH THE BLESSINGS OF OUR FAMILIES</p>
-      <h1>{invitation.bride} <em>&amp;</em> {invitation.groom}</h1>
-      <span>warmly welcome you to their wedding celebration</span>
-      <small>{invitation.dateLabel}<br />{invitation.venueLabel}</small>
-    </div>}
-
-    <div className="temple-journey__controls" aria-label="Journey controls">
-      <button type="button" onClick={() => navigate(-1)} disabled={step === 0} aria-label="Previous temple view">↑</button>
-      <span>{String(step + 1).padStart(2, "0")} <i>/</i> {String(phases.length).padStart(2, "0")}</span>
-      <button type="button" onClick={() => navigate(1)} disabled={step === lastStep} aria-label="Move closer to the temple">↓</button>
+  return <section
+    ref={stageRef}
+    className={`temple-journey ${step === lastStep ? "is-final" : ""}`}
+    data-step={step}
+    aria-label="Temple wedding invitation"
+  >
+    <div className="tj-camera" aria-hidden="true">
+      {scenes.map((scene, index) => <div
+        key={scene.name}
+        className={`tj-scene tj-scene--${scene.name} ${index === current.scene ? "is-current" : index < current.scene ? "is-past" : "is-next"}`}
+        style={{ "--s": index === current.scene ? current.scale : 1 } as CSSProperties}
+      >
+        <div className="tj-scene__img" style={{ backgroundImage: `url('${scene.image}')` }} />
+      </div>)}
     </div>
-    <p className="temple-journey__hint">{step === lastStep ? `WITH LOVE, ${invitation.bride.toUpperCase()} & ${invitation.groom.toUpperCase()}` : "SWIPE UP TO MOVE CLOSER"}</p>
+    <div className="tj-rays" aria-hidden="true" />
+    <div className="tj-shade" aria-hidden="true" />
+    <div key={`bloom-${step}`} className="tj-bloom" aria-hidden="true" />
+    <JourneyAtmosphere variant="temple" rushKey={step} direction={direction} />
+
+    <div className="tj-copy-layer">
+      {leaving !== null && leaving !== lastStep && <div key={`leave-${leaving}`} className={`tj-copy tj-copy--${leaving} is-leaving`} aria-hidden="true">{renderCopy(leaving)}</div>}
+      {step !== lastStep && <div key={`copy-${step}`} className={`tj-copy tj-copy--${step}`} aria-live="polite">{renderCopy(step)}</div>}
+      {step === lastStep && <div className="tj-final" aria-live="polite">
+        <p className="tj-final__blessing">With the blessings of our families</p>
+        <span className="tj-final__mark" aria-hidden="true">✦</span>
+        <h1>{invitation.bride} <em>&amp;</em> {invitation.groom}</h1>
+        <p className="tj-final__message">warmly welcome you to their wedding celebration</p>
+        <p className="tj-final__events">{events.map((event) => event.title.replace(" Welcome", "")).join(" · ")}</p>
+        <small>{invitation.dateLabel}<br />{invitation.venueLabel}</small>
+      </div>}
+    </div>
+
+    <nav className="tj-rail" aria-label="Journey steps">
+      <button type="button" className="tj-arrow" onClick={() => go(-1)} disabled={step === 0} aria-label="Step back from the temple">↑</button>
+      <ol>
+        {steps.map((item, index) => <li key={item.label} className={index === step ? "is-active" : index < step ? "is-done" : ""}>
+          <span className="tj-rail__dot" />
+          <span className="tj-rail__label">{item.label}</span>
+        </li>)}
+      </ol>
+      <button type="button" className="tj-arrow" onClick={() => go(1)} disabled={step === lastStep} aria-label="Move closer to the temple">↓</button>
+    </nav>
+    <p className="tj-hint" aria-hidden="true">{step === 0 ? "Swipe up or scroll to enter" : "Swipe up to move closer"}</p>
   </section>;
 }

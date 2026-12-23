@@ -33,7 +33,13 @@ export default function NewSample({ concept, invitation }: { concept: Concept; i
           <div className="heirloom-photo-ribbon__half heirloom-photo-ribbon__half--right" aria-hidden="true" />
           <svg className="heirloom-photo-ribbon__crack" viewBox="0 0 100 100" aria-hidden="true">
             <path d="M51 2 43 24 55 42 44 57 56 76 48 98" />
+            <path className="heirloom-photo-ribbon__crack-branch" d="M55 42 70 36 84 41" />
+            <path className="heirloom-photo-ribbon__crack-branch" d="M44 57 30 62 17 58" />
+            <path className="heirloom-photo-ribbon__crack-branch" d="M43 24 31 19" />
           </svg>
+          <div className="heirloom-photo-ribbon__burst" aria-hidden="true">
+            {Array.from({ length: 9 }, (_, i) => <i key={i} className={`heirloom-chip heirloom-chip--${i}`} />)}
+          </div>
           <button className="heirloom-photo-ribbon__button" onClick={() => setOpened(true)} disabled={opened} aria-label="Break the original lotus wax seal and open the invitation" />
         </div>
         <div className="heirloom-photo-copy">
@@ -52,6 +58,7 @@ export default function NewSample({ concept, invitation }: { concept: Concept; i
             <span aria-hidden="true">❀</span>
             <h2>{couple.bride} <em>&amp;</em> {couple.groom}</h2>
             <p>joyfully invite you to celebrate their wedding</p>
+            <small>{couple.dateLabel}<br />{couple.venueLabel}</small>
           </div>
         </div>
         {!opened && <p className="experience__hint">TAP THE WAX SEAL TO OPEN</p>}
