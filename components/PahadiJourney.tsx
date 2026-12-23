@@ -1,29 +1,48 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Invitation } from "@/lib/invitations";
 import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
-import { useJourney, useLeavingStep } from "@/components/journey/useJourney";
 import "@/app/sv-templates/pahadi.css";
 
+/** How many screen-heights of scrolling the walk from the hills to the temple door takes. */
+const SCROLL_SCREENS = 8;
+/** Progress spent cross-fading (and zooming through) from one scene into the next. */
+const OVERLAP = 0.05;
+/** Progress spent fading a chapter in or out. */
+const FADE = 0.035;
+
+// The camera walks continuously: each scene owns a slice of the scroll, and keeps pushing
+// towards its focal point (the temple, then the doorway) for the whole slice.
 const scenes = [
-  { name: "hills", image: "/images/concepts/pahadi-wide.webp" },
-  { name: "terrace", image: "/images/concepts/pahadi-terrace.webp" },
-  { name: "porch", image: "/images/concepts/pahadi-porch.webp" },
-  { name: "door", image: "/images/concepts/pahadi-door.webp" },
+  { name: "hills", image: "/images/concepts/pahadi-wide.webp", start: 0, end: 0.3, from: 1.02, to: 1.58 },
+  { name: "terrace", image: "/images/concepts/pahadi-terrace.webp", start: 0.3, end: 0.57, from: 1.02, to: 1.46 },
+  { name: "porch", image: "/images/concepts/pahadi-porch.webp", start: 0.57, end: 0.82, from: 1.02, to: 1.4 },
+  { name: "door", image: "/images/concepts/pahadi-door.webp", start: 0.82, end: 1, from: 1.02, to: 1.12 },
 ] as const;
 
-// Each gesture walks one stage up the path: push in on a scene, then step into the next.
-const steps = [
-  { scene: 0, scale: 1.04, label: "The hills" },
-  { scene: 0, scale: 1.42, label: "Haldi" },
-  { scene: 1, scale: 1.05, label: "Mehendi" },
-  { scene: 1, scale: 1.34, label: "Baraat" },
-  { scene: 2, scale: 1.05, label: "Vivaah" },
-  { scene: 2, scale: 1.3, label: "Doli" },
-  { scene: 3, scale: 1.04, label: "The door" },
-] as const;
+type Chapter = {
+  id: string;
+  label: string;
+  from: number;
+  to: number;
+  event?: number;
+  art?: { src: string; alt: string };
+};
+
+const chapters: Chapter[] = [
+  { id: "welcome", label: "The hills", from: 0, to: 0.07 },
+  { id: "haldi", label: "Haldi", from: 0.12, to: 0.24, event: 0, art: { src: "/images/concepts/pahadi-haldi-couple.webp", alt: "Illustration of the couple laughing as haldi is applied beneath marigold garlands" } },
+  { id: "mehendi", label: "Mehendi", from: 0.33, to: 0.43, event: 1, art: { src: "/images/concepts/pahadi-mehendi-couple.webp", alt: "Illustration of the groom drawing a mehendi heart on the bride's palm" } },
+  { id: "baraat", label: "Baraat", from: 0.47, to: 0.54, event: 2 },
+  { id: "vivaah", label: "Vivaah", from: 0.61, to: 0.7, event: 3, art: { src: "/images/concepts/pahadi-jaimala-couple.webp", alt: "Illustration of the bride placing the jaimala on the groom" } },
+  { id: "doli", label: "Doli", from: 0.73, to: 0.79, event: 4 },
+  { id: "final", label: "The door", from: 0.87, to: 1.01 },
+];
+
+const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+const smooth = (value: number) => value * value * (3 - 2 * value);
 
 function AipanMotif({ className }: { className?: string }) {
   return <svg className={className} viewBox="0 0 100 100" aria-hidden="true">
@@ -41,87 +60,189 @@ function AipanMotif({ className }: { className?: string }) {
 }
 
 export default function PahadiJourney({ invitation }: { invitation: Invitation }) {
-  const { stageRef, step, direction, lastStep, go } = useJourney(steps.length);
-  const leaving = useLeavingStep(step);
-  const current = steps[step];
+  const stageRef = useRef<HTMLDivElement>(null);
+  const sceneRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const chapterRefs = useRef<(HTMLElement | null)[]>([]);
+  const veilRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+  const speedRef = useRef(0);
+  const [active, setActive] = useState(0);
   const events = invitation.events ?? [];
 
-  const renderCopy = (index: number): ReactNode => {
-    if (index === 0) return <>
-      <p className="pj-eyebrow">From our hills, with love</p>
-      <h1>Where the hills<br /><em>hold our story.</em></h1>
-      <p className="pj-body">{invitation.bride} &amp; {invitation.groom} invite you to walk the path to their wedding.</p>
-      <span className="pj-date">{invitation.dateLabel}</span>
-    </>;
-    const event = events[index - 1];
-    if (!event || index === lastStep) return null;
-    return <>
-      <p className="pj-eyebrow">Along the path <b>·</b> {String(index).padStart(2, "0")} / {String(events.length).padStart(2, "0")}</p>
-      <h1>{event.title}</h1>
-      <p className="pj-body">{event.description}</p>
-      <span className="pj-date">{event.detail}</span>
-    </>;
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const root = document.documentElement;
+    const target = () => {
+      const max = root.scrollHeight - window.innerHeight;
+      return max > 0 ? clamp(window.scrollY / max) : 0;
+    };
+    let current = target();
+    let previous = current;
+    let last = performance.now();
+    let activeIndex = -1;
+    let frame = 0;
+
+    const render = (p: number) => {
+      scenes.forEach((scene, index) => {
+        const element = sceneRefs.current[index];
+        if (!element) return;
+        const span = scene.end - scene.start;
+        const walked = clamp((p - scene.start) / span);
+        let scale = scene.from + (scene.to - scene.from) * (walked * 0.55 + smooth(walked) * 0.45);
+        let opacity = index === 0 ? 1 : clamp((p - scene.start) / OVERLAP);
+        const isLast = index === scenes.length - 1;
+        if (!isLast && p > scene.end) {
+          // Walking through this view into the next one: keep pushing in while the next fades up.
+          const through = clamp((p - scene.end) / OVERLAP);
+          scale = scene.to * (1 + 0.42 * smooth(through));
+          opacity = through >= 1 ? 0 : 1;
+        }
+        element.style.opacity = opacity.toFixed(3);
+        element.style.visibility = opacity > 0 ? "visible" : "hidden";
+        element.style.transform = `scale(${scale.toFixed(4)})`;
+      });
+
+      let best = 0;
+      let bestVisibility = -1;
+      chapters.forEach((chapter, index) => {
+        const element = chapterRefs.current[index];
+        const visibility = clamp((p - (chapter.from - FADE)) / FADE) * clamp((chapter.to + FADE - p) / FADE);
+        const mid = (chapter.from + chapter.to) / 2;
+        const travel = clamp((p - mid) / ((chapter.to - chapter.from) / 2 + FADE), -1, 1);
+        if (visibility > bestVisibility || (visibility === bestVisibility && p >= chapter.from)) { best = index; bestVisibility = visibility; }
+        if (!element) return;
+        element.style.setProperty("--v", smooth(visibility).toFixed(3));
+        element.style.setProperty("--t", travel.toFixed(3));
+        element.style.visibility = visibility > 0.002 ? "visible" : "hidden";
+      });
+      if (best !== activeIndex) { activeIndex = best; setActive(best); }
+
+      // A bank of cloud drifts across the lens at each change of scene.
+      let veil = 0;
+      let drift = 0;
+      for (const boundary of [scenes[1].start, scenes[2].start, scenes[3].start]) {
+        const x = (p - boundary) / OVERLAP;
+        const bell = Math.exp(-((x - 0.45) ** 2) / 0.22);
+        if (bell > veil) { veil = bell; drift = clamp((x + 0.6) / 2.1); }
+      }
+      if (veilRef.current) {
+        veilRef.current.style.opacity = (veil * 0.8).toFixed(3);
+        veilRef.current.style.transform = `translate3d(${(30 - drift * 60).toFixed(2)}%,0,0) scale(${(0.95 + drift * 0.3).toFixed(3)})`;
+      }
+      if (glowRef.current) glowRef.current.style.opacity = (clamp((p - 0.84) / 0.08) * 0.9).toFixed(3);
+      stageRef.current?.style.setProperty("--p", p.toFixed(4));
+    };
+
+    const tick = (now: number) => {
+      frame = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      last = now;
+      const goal = target();
+      current = reduced.matches ? goal : current + (goal - current) * (1 - Math.exp(-dt * 6.5));
+      if (Math.abs(goal - current) < 0.00005) current = goal;
+      const velocity = (current - previous) / dt;
+      previous = current;
+      speedRef.current = clamp(velocity * 6, -2.2, 2.2);
+      render(current);
+    };
+
+    render(current);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const goToChapter = (index: number) => {
+    const chapter = chapters[index];
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const point = index === chapters.length - 1 ? 1 : index === 0 ? 0 : (chapter.from + chapter.to) / 2;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: point * max, behavior: reduced ? "auto" : "smooth" });
   };
 
-  return <main
-    ref={stageRef}
-    className={`pahadi-journey ${step === lastStep ? "is-final" : ""}`}
-    data-step={step}
-    aria-label="Pahadi wedding invitation"
-  >
-    <div className="pj-camera" aria-hidden="true">
-      {scenes.map((scene, index) => {
-        const active = index === current.scene;
-        return <div
+  const chapterRef = (index: number) => (element: HTMLElement | null) => { chapterRefs.current[index] = element; };
+
+  return <main className="pahadi-scroll" style={{ height: `${SCROLL_SCREENS * 100}svh` }} aria-label="Pahadi wedding invitation">
+    <div ref={stageRef} className="pahadi-journey">
+      <div className="pj-camera" aria-hidden="true">
+        {scenes.map((scene, index) => <div
           key={scene.name}
-          className={`pj-scene pj-scene--${scene.name} ${active ? "is-current" : index < current.scene ? "is-past" : "is-next"}`}
-          style={{ "--s": active ? current.scale : 1 } as CSSProperties}
+          ref={(element) => { sceneRefs.current[index] = element; }}
+          className={`pj-scene pj-scene--${scene.name}`}
         >
           <div className="pj-scene__img" style={{ backgroundImage: `url('${scene.image}')` }} />
-        </div>;
+        </div>)}
+        <div ref={glowRef} className="pj-doorglow" />
+      </div>
+      <div className="pj-shade" aria-hidden="true" />
+      <div className="pj-mist" aria-hidden="true" />
+      <div ref={veilRef} className="pj-veil" aria-hidden="true" />
+      <JourneyAtmosphere variant="pahadi" speedRef={speedRef} />
+      <div className="pj-frame" aria-hidden="true" />
+
+      <nav className="pj-nav" aria-label="Sample navigation">
+        <Link href="/sv-templates">← All styles</Link>
+        <span>VEDIHO <i>✦</i> INVITATIONS</span>
+        <span className="pj-nav__name">THE PAHADI WEDDING</span>
+      </nav>
+
+      {chapters.map((chapter, index) => {
+        const event = chapter.event === undefined ? undefined : events[chapter.event];
+        if (chapter.id === "welcome") return <section key={chapter.id} ref={chapterRef(index)} className="pj-chapter pj-chapter--welcome">
+          <div className="pj-copy">
+            <p className="pj-eyebrow">From our hills, with love</p>
+            <h1>Where the hills<br /><em>hold our story.</em></h1>
+            <p className="pj-body">{invitation.bride} &amp; {invitation.groom} invite you to walk the path to their wedding.</p>
+            <span className="pj-date">{invitation.dateLabel}</span>
+          </div>
+        </section>;
+        if (chapter.id === "final") return <section key={chapter.id} ref={chapterRef(index)} className="pj-chapter pj-chapter--final">
+          <div className="pj-final">
+            <AipanMotif className="pj-final__corner pj-final__corner--tl" />
+            <AipanMotif className="pj-final__corner pj-final__corner--tr" />
+            <AipanMotif className="pj-final__corner pj-final__corner--bl" />
+            <AipanMotif className="pj-final__corner pj-final__corner--br" />
+            <div className="pj-final__inner">
+              <AipanMotif className="pj-final__mark" />
+              <p className="pj-final__blessing">With the blessings of our families</p>
+              <h2>{invitation.bride}<em>&amp;</em>{invitation.groom}</h2>
+              <p className="pj-final__message">Our hills, our families and our hearts are ready. Come, walk these last steps with us and bless our new beginning.</p>
+              <p className="pj-final__events">{events.map((item) => item.title.replace(" Welcome", "")).join(" · ")}</p>
+              <span className="pj-final__date">{invitation.dateLabel}</span>
+              <span className="pj-final__venue">{invitation.venueLabel}</span>
+            </div>
+          </div>
+        </section>;
+        if (!event) return null;
+        return <section key={chapter.id} ref={chapterRef(index)} className={`pj-chapter pj-chapter--${chapter.id} ${chapter.art ? "has-art" : ""}`}>
+          {chapter.art && <figure className="pj-art">
+            <div className="pj-art__frame">
+              <img src={chapter.art.src} alt={chapter.art.alt} decoding="async" fetchPriority={index === 1 ? "high" : "low"} />
+              <AipanMotif className="pj-art__corner pj-art__corner--tl" />
+              <AipanMotif className="pj-art__corner pj-art__corner--br" />
+            </div>
+            <figcaption>{event.title}</figcaption>
+          </figure>}
+          <div className="pj-copy">
+            <p className="pj-eyebrow">Along the path <b>·</b> {String((chapter.event ?? 0) + 1).padStart(2, "0")} / {String(events.length).padStart(2, "0")}</p>
+            <h2>{event.title}</h2>
+            <p className="pj-body">{event.description}</p>
+            <span className="pj-date">{event.detail}</span>
+          </div>
+        </section>;
       })}
-      <div className="pj-doorglow" />
-    </div>
-    <div className="pj-shade" aria-hidden="true" />
-    <div className="pj-mist" aria-hidden="true" />
-    <div key={`veil-${step}`} className={`pj-veil ${direction < 0 ? "is-back" : ""}`} aria-hidden="true" />
-    <JourneyAtmosphere variant="pahadi" rushKey={step} direction={direction} />
-    <div className="pj-frame" aria-hidden="true" />
 
-    <nav className="pj-nav" aria-label="Sample navigation">
-      <Link href="/sv-templates">← All styles</Link>
-      <span>VEDIHO <i>✦</i> INVITATIONS</span>
-      <span className="pj-nav__name">THE PAHADI WEDDING</span>
-    </nav>
-
-    <div className="pj-copy-layer">
-      {leaving !== null && leaving !== lastStep && <div key={`leave-${leaving}`} className={`pj-copy pj-copy--${leaving} is-leaving`} aria-hidden="true">{renderCopy(leaving)}</div>}
-      {step !== lastStep && <div key={`copy-${step}`} className={`pj-copy pj-copy--${step}`} aria-live="polite">{renderCopy(step)}</div>}
-      {step === lastStep && <div className="pj-final" aria-live="polite">
-        <AipanMotif className="pj-final__corner pj-final__corner--tl" />
-        <AipanMotif className="pj-final__corner pj-final__corner--tr" />
-        <AipanMotif className="pj-final__corner pj-final__corner--bl" />
-        <AipanMotif className="pj-final__corner pj-final__corner--br" />
-        <div className="pj-final__inner">
-          <AipanMotif className="pj-final__mark" />
-          <p className="pj-final__blessing">With the blessings of our families</p>
-          <h1>{invitation.bride}<em>&amp;</em>{invitation.groom}</h1>
-          <p className="pj-final__message">Our hills, our families and our hearts are ready. Come, walk these last steps with us and bless our new beginning.</p>
-          <p className="pj-final__events">{events.map((event) => event.title.replace(" Welcome", "")).join(" · ")}</p>
-          <span className="pj-final__date">{invitation.dateLabel}</span>
-          <span className="pj-final__venue">{invitation.venueLabel}</span>
-        </div>
-      </div>}
+      <nav className="pj-rail" aria-label="Journey chapters">
+        <ol>
+          {chapters.map((chapter, index) => <li key={chapter.id} className={index === active ? "is-active" : index < active ? "is-done" : ""}>
+            <button type="button" onClick={() => goToChapter(index)} aria-current={index === active ? "step" : undefined}>
+              <span className="pj-rail__dot" />
+              <span className="pj-rail__label">{chapter.label}</span>
+            </button>
+          </li>)}
+        </ol>
+        <span className="pj-rail__track" aria-hidden="true"><span /></span>
+      </nav>
+      <p className="pj-hint" aria-hidden="true"><span className="pj-hint__line" /><span className="pj-hint__desktop">Scroll to walk the path</span><span className="pj-hint__touch">Swipe up to walk the path</span></p>
     </div>
-
-    <div className="pj-controls" aria-label="Journey controls">
-      <button type="button" onClick={() => go(-1)} disabled={step === 0} aria-label="Step back down the path">↑</button>
-      <ol className="pj-steps" aria-label={`Step ${step + 1} of ${steps.length}`}>
-        {steps.map((item, index) => <li key={item.label} className={index === step ? "is-active" : index < step ? "is-done" : ""} title={item.label} />)}
-      </ol>
-      <span className="pj-controls__label" key={`label-${step}`}>{current.label}</span>
-      <button type="button" onClick={() => go(1)} disabled={step === lastStep} aria-label="Walk closer to the temple">↓</button>
-    </div>
-    <p className="pj-hint" aria-hidden="true">{step === 0 ? "Swipe up or scroll to walk the path" : "Swipe up to walk closer"}</p>
   </main>;
 }

@@ -47,7 +47,7 @@ const concepts = [
     number: "06",
     title: "The Pahadi Wedding",
     note: "A journey through the family’s Uttarakhand village temple, from the mountain path to its colourful stone doorway.",
-    motion: "On swipe or scroll: approach the terrace, cross the porch and arrive at the gate as each celebration is revealed.",
+    motion: "As you scroll, the camera walks continuously up the path to the temple door, and illustrated Haldi, Mehendi and Jaimala moments appear along the way.",
   },
 ];
 
@@ -94,7 +94,7 @@ function InvitationFrame({ concept, mobile = false }: { concept: string; mobile?
         <p>{concept === "storybook" ? "Every love story begins somewhere." : "A celebration written in the stars."}</p>
         <span className="sample-frame__cta">{concept === "storybook" ? "OPEN OUR STORY" : "UNTIE THE INVITATION"}</span>
       </div>}
-      <div className="sample-frame__bottomline"><span>AN INVITATION TO REMEMBER</span><span>{concept === "pahadi" ? "SWIPE TO EXPLORE ↓" : "SCROLL TO DISCOVER ↓"}</span></div>
+      <div className="sample-frame__bottomline"><span>AN INVITATION TO REMEMBER</span><span>{concept === "pahadi" ? "SCROLL TO WALK THE PATH ↓" : "SCROLL TO DISCOVER ↓"}</span></div>
     </div>
   );
 }

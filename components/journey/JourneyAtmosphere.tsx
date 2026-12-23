@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import "@/app/sv-templates/journey.css";
 
 type Variant = "temple" | "pahadi";
@@ -35,7 +35,13 @@ const FAR = 3.2;
  * when `rushKey` changes the field streams past the viewer, which makes every
  * journey step read as forward (or backward) movement through space.
  */
-export default function JourneyAtmosphere({ variant, rushKey, direction }: { variant: Variant; rushKey: number; direction: number }) {
+export default function JourneyAtmosphere({ variant, rushKey = 0, direction = 1, speedRef }: {
+  variant: Variant;
+  rushKey?: number;
+  direction?: number;
+  /** Optional live forward speed (scroll-driven journeys). Positive moves towards the viewer. */
+  speedRef?: RefObject<number>;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rush = useRef({ start: -1e9, dir: 1 });
 
@@ -165,8 +171,11 @@ export default function JourneyAtmosphere({ variant, rushKey, direction }: { var
 
       // Forward speed: a gentle idle drift plus a rush that peaks mid-transition.
       const since = (now - rush.current.start) / 1000;
-      const rushAmount = since < 1.7 ? Math.sin(Math.min(1, since / 1.7) * Math.PI) ** 1.4 : 0;
-      const speed = 0.035 + rushAmount * 1.75 * rush.current.dir;
+      const stepRush = since < 1.7 ? Math.sin(Math.min(1, since / 1.7) * Math.PI) ** 1.4 : 0;
+      const live = speedRef?.current ?? 0;
+      const rushAmount = speedRef ? Math.min(1, Math.abs(live) / 1.4) : stepRush;
+      const speed = speedRef ? 0.035 + live : 0.035 + stepRush * 1.75 * rush.current.dir;
+      const heading = speedRef ? (live >= 0 ? 1 : -1) : rush.current.dir;
 
       const focal = Math.min(width, height) * 0.62;
       const cx = width / 2;
@@ -186,7 +195,7 @@ export default function JourneyAtmosphere({ variant, rushKey, direction }: { var
         const sy = cy + p.y * (height * 0.5) / p.z * 0.9;
         if (sy > height + 40) { particles[i] = spawn({ y: random(-1.6, -1.15), z: p.z }); continue; }
         if (sx < -60 || sx > width + 60 || sy < -80) {
-          if (rushAmount > 0.05) particles[i] = spawn({}, rush.current.dir > 0);
+          if (rushAmount > 0.05) particles[i] = spawn({}, heading > 0);
           continue;
         }
         const depthFade = Math.min(1, (FAR - p.z) / 0.8) * Math.min(1, (p.z - NEAR) / 0.18);
@@ -234,7 +243,7 @@ export default function JourneyAtmosphere({ variant, rushKey, direction }: { var
       document.removeEventListener("visibilitychange", start);
       reduced.removeEventListener("change", start);
     };
-  }, [variant]);
+  }, [variant, speedRef]);
 
   return <canvas ref={canvasRef} className="journey-atmosphere" aria-hidden="true" />;
 }
