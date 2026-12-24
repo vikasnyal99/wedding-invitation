@@ -109,3 +109,44 @@
   .pr-glow, .pr-panel__halo { animation: none; }
   .pr-air { display: none; }
 }
+
+.pr-panel__venue { margin: 14px 0 0; font: italic 400 1.15rem var(--font-display); color: #f2e3c8; }
+
+/* ---------- 2b. Memories on a string of fairy lights ---------- */
+.pr-memories { position: relative; z-index: 2; padding: 20svh clamp(16px, 5vw, 80px) 24svh; background: radial-gradient(ellipse at 50% 40%, #141d33, var(--night) 70%); overflow: hidden; }
+.pr-memories__head { text-align: center; margin-bottom: 8svh; opacity: clamp(0, calc(var(--sp, 0) * 4 - .4), 1); }
+.pr-memories__head h2 { margin: 0; font: 500 clamp(2.8rem, 5.6vw, 5.6rem)/.95 var(--font-display); letter-spacing: -.035em; }
+.pr-memories__head em { color: var(--gold); font-weight: 400; }
+.pr-memories__line { position: relative; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 3vw, 46px); padding-top: 30px; }
+.pr-memories__string { position: absolute; left: -6%; right: -6%; top: 0; width: 112%; height: 120px; overflow: visible; }
+.pr-memories__string path { fill: none; stroke: #6b5a3c; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.pr-memories__bulb { --bx: calc(var(--b) / 17); position: absolute; top: 0; left: calc(-6% + var(--bx) * 112%); width: 7px; height: 7px; margin: -3px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 10px 3px #ffb34799; transform: translateY(calc((1 - (var(--bx) * 2 - 1) * (var(--bx) * 2 - 1)) * 82px)); animation: pr-twinkle 2.4s ease-in-out infinite; animation-delay: calc(var(--b) * -.37s); }
+@keyframes pr-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.pr-memories__item {
+  --bx: calc((var(--k) + .5) / 4);
+  --in: clamp(0, calc(var(--sp, 0) * 3.2 - .5 - var(--k) * .16), 1);
+  position: relative;
+  /* Each print hangs from the sagging string and swings gently as it arrives. */
+  margin-top: calc((1 - (var(--bx) * 2 - 1) * (var(--bx) * 2 - 1)) * 70px);
+  transform-origin: 50% -14px;
+  transform: rotate(calc((1 - var(--in)) * (var(--k) - 1.5) * 18deg + (var(--k) - 1.5) * 2deg)) translate3d(0, calc((1 - var(--in)) * -40px), 0);
+  opacity: var(--in);
+  animation: pr-sway 5s ease-in-out infinite;
+  animation-delay: calc(var(--k) * -1.3s);
+}
+@keyframes pr-sway { 0%, 100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
+.pr-memories__pin { position: absolute; z-index: 2; left: 50%; top: -12px; width: 10px; height: 24px; margin-left: -5px; border-radius: 2px; background: linear-gradient(90deg, #a5793f, #e3bd7a, #a5793f); box-shadow: 0 2px 4px #0008; }
+.pr-memories .polaroid { box-shadow: 0 0 40px #ffb34722, 0 24px 50px #000c; }
+.pr-memories .polaroid img { filter: sepia(.18) brightness(.92) contrast(.98); }
+
+@media (max-width: 700px) {
+  .pr-memories { padding: 14svh 16px 16svh; }
+  .pr-memories__head h2 { font-size: clamp(2.3rem, 10vw, 3rem); }
+  .pr-memories__line { grid-template-columns: repeat(2, 1fr); gap: 46px 18px; }
+  .pr-memories__item { margin-top: 0; }
+  .pr-memories__string, .pr-memories__bulb { display: none; }
+  .pr-memories__item { --in: clamp(0, calc(var(--sp, 0) * 3 - .45 - var(--k) * .12), 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-memories__item, .pr-memories__bulb { animation: none; }
+}

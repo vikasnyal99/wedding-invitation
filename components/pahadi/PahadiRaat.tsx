@@ -4,12 +4,12 @@ import { useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import type { Invitation } from "@/lib/invitations";
 import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
-import { ArchArt, Diya, eventArt, scenes, useScrollScene } from "@/components/pahadi/shared";
+import { ArchArt, Diya, Polaroid, couplePhotos, eventArt, scenes, useScrollScene } from "@/components/pahadi/shared";
 import "@/app/sv-templates/pahadi-raat.css";
 
 // Backdrops differ from what is shown inside each arch, so no view is shown twice at once.
 const panelScene = [scenes.hills, scenes.terrace, scenes.terrace, scenes.porch, scenes.hills];
-const panelSceneArt: Record<string, string> = { "Baraat Welcome": scenes.porch, Doli: scenes.door };
+const panelSceneArt: Record<string, string> = { Doli: scenes.door };
 
 export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
   const rootRef = useRef<HTMLElement>(null);
@@ -71,10 +71,11 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
                 <h2>{event.title}</h2>
                 <p className="pr-panel__body">{event.description}</p>
                 <span className="pr-panel__time">{time}</span>
+                {event.title === "Baraat Welcome" && <p className="pr-panel__venue">At {invitation.venueLabel}</p>}
               </div>
               <div className="pr-panel__art">
                 <span className="pr-panel__halo" aria-hidden="true" />
-                <ArchArt tone="night" src={art?.night ?? panelSceneArt[event.title] ?? scenes.door} alt={art?.alt ?? `${event.title} at the village temple`} className={art ? "" : "is-scene"} />
+                <ArchArt tone="night" src={art?.night ?? panelSceneArt[event.title] ?? scenes.door} alt={art?.alt ?? `${event.title} at the village temple`} className={art ? "" : "is-scene"} position={art?.position} />
                 <Diya className="pr-panel__diya pr-panel__diya--l" />
                 <Diya className="pr-panel__diya pr-panel__diya--r" />
               </div>
@@ -84,6 +85,22 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
         <div className="pr-track__progress" aria-hidden="true">
           {events.map((event, i) => <span key={event.title} style={{ "--k": i } as CSSProperties} />)}
         </div>
+      </div>
+    </section>
+
+    {/* 2b — Their photographs hang from a string of fairy lights and swing into the light. */}
+    <section className="pr-memories" data-scroll>
+      <div className="pr-memories__head">
+        <p className="pr-eyebrow">Before the lamps were lit</p>
+        <h2>Little moments, <em>one long road home.</em></h2>
+      </div>
+      <div className="pr-memories__line">
+        <svg className="pr-memories__string" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 20 Q500 130 1010 20" /></svg>
+        {couplePhotos.slice(0, 4).map((photo, i) => <div key={photo.src} className="pr-memories__item" style={{ "--k": i } as CSSProperties}>
+          <span className="pr-memories__pin" aria-hidden="true" />
+          <Polaroid {...photo} />
+        </div>)}
+        {Array.from({ length: 18 }, (_, i) => <span key={`b${i}`} className="pr-memories__bulb" style={{ "--b": i } as CSSProperties} aria-hidden="true" />)}
       </div>
     </section>
 

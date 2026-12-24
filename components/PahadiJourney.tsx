@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Invitation } from "@/lib/invitations";
 import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
-import { AipanMotif, ArchArt, BuranshBranch, MarigoldToran, eventArt } from "@/components/pahadi/shared";
+import { AipanMotif, ArchArt, BuranshBranch, MarigoldToran, Polaroid, couplePhotos, eventArt } from "@/components/pahadi/shared";
 import "@/app/sv-templates/pahadi.css";
 
 /** How many screen-heights of scrolling the walk from the hills to the temple door takes. */
-const SCROLL_SCREENS = 8;
+const SCROLL_SCREENS = 9;
 /** Progress spent cross-fading (and zooming through) from one scene into the next. */
 const OVERLAP = 0.05;
 /** Progress spent fading a chapter in or out. */
@@ -32,8 +32,9 @@ type Chapter = {
 };
 
 const chapters: Chapter[] = [
-  { id: "welcome", label: "The hills", from: 0, to: 0.07 },
-  { id: "haldi", label: "Haldi", from: 0.12, to: 0.24, event: 0 },
+  { id: "welcome", label: "The hills", from: 0, to: 0.055 },
+  { id: "story", label: "Us", from: 0.09, to: 0.14 },
+  { id: "haldi", label: "Haldi", from: 0.18, to: 0.26, event: 0 },
   { id: "mehendi", label: "Mehendi", from: 0.33, to: 0.43, event: 1 },
   { id: "baraat", label: "Baraat", from: 0.47, to: 0.54, event: 2 },
   { id: "vivaah", label: "Vivaah", from: 0.61, to: 0.7, event: 3 },
@@ -192,6 +193,13 @@ export default function PahadiJourney({ invitation }: { invitation: Invitation }
             <span className="pj-date">{invitation.dateLabel}</span>
           </div>
         </section>;
+        if (chapter.id === "story") return <section key={chapter.id} ref={chapterRef(index)} className="pj-chapter pj-chapter--story">
+          {couplePhotos.slice(0, 4).map((photo, i) => <Polaroid key={photo.src} {...photo} className={`pj-photo pj-photo--${i}`} />)}
+          <div className="pj-copy pj-copy--story">
+            <p className="pj-eyebrow">Before the path <b>·</b> us</p>
+            <h2>Two hearts,<br /><em>one path home.</em></h2>
+          </div>
+        </section>;
         if (chapter.id === "final") return <section key={chapter.id} ref={chapterRef(index)} className="pj-chapter pj-chapter--final">
           <MarigoldToran className="pj-toran" />
           <div className="pj-final">
@@ -213,12 +221,13 @@ export default function PahadiJourney({ invitation }: { invitation: Invitation }
         if (!event) return null;
         const art = eventArt[event.title];
         return <section key={chapter.id} ref={chapterRef(index)} className={`pj-chapter pj-chapter--${chapter.id} ${art ? "has-art" : ""}`}>
-          {art && <ArchArt className="pj-art" src={art.warm} alt={art.alt} />}
+          {art && <ArchArt className="pj-art" src={art.warm} alt={art.alt} position={art.position} />}
           <div className="pj-copy">
             <p className="pj-eyebrow">Along the path <b>·</b> {String((chapter.event ?? 0) + 1).padStart(2, "0")} / {String(events.length).padStart(2, "0")}</p>
             <h2>{event.title}</h2>
             <p className="pj-body">{event.description}</p>
             <span className="pj-date">{event.detail}</span>
+            {event.title === "Baraat Welcome" && <p className="pj-venue">At {invitation.venueLabel}</p>}
           </div>
         </section>;
       })}

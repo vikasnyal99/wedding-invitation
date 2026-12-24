@@ -45,3 +45,8 @@
 @media (prefers-reduced-motion: reduce) {
   .diya--lit .diya__flame, .diya--lit .diya__glow { animation: none; }
 }
+
+/* ---------- Photo prints ---------- */
+.polaroid { margin: 0; padding: clamp(8px, .9vw, 14px) clamp(8px, .9vw, 14px) 0; background: #fbf6ec; box-shadow: 0 1px 0 #fff inset, 0 18px 40px #2a14084d, 0 2px 6px #2a140833; }
+.polaroid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: sepia(.12) contrast(.96); }
+.polaroid figcaption { padding: .55em 0 .7em; text-align: center; font: italic 500 clamp(.85rem, 1.3vw, 1.15rem)/1 var(--font-display); color: #5a3a28; }

@@ -7,11 +7,28 @@ export const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max
 export const smooth = (value: number) => value * value * (3 - 2 * value);
 
 /** The couple's illustrations, colour-graded to sit in the painted temple scenes. */
-export const eventArt: Record<string, { warm: string; night: string; alt: string } | undefined> = {
+export const eventArt: Record<string, { warm: string; night: string; alt: string; position?: string } | undefined> = {
   Haldi: { warm: "/images/concepts/pahadi-haldi-warm.webp", night: "/images/concepts/pahadi-haldi-night.webp", alt: "Illustration of the couple laughing as haldi is applied beneath marigold garlands" },
   Mehendi: { warm: "/images/concepts/pahadi-mehendi-warm.webp", night: "/images/concepts/pahadi-mehendi-night.webp", alt: "Illustration of the groom drawing a mehendi heart on the bride's palm" },
+  "Baraat Welcome": { warm: "/images/concepts/pahadi-venue.webp", night: "/images/concepts/pahadi-venue-night.webp", alt: "Hotel Jwalpa Palace, Rudraprayag, dressed in marigolds for the baraat", position: "50% 50%" },
   "Vivaah Sanskaar": { warm: "/images/concepts/pahadi-jaimala-warm.webp", night: "/images/concepts/pahadi-jaimala-night.webp", alt: "Illustration of the bride placing the jaimala on the groom" },
 };
+
+/** Photographs of Shikha and Vedant, warm-graded to sit with the paintings. */
+export const couplePhotos = [
+  { src: "/images/concepts/sv-photo-canal.webp", alt: "Shikha and Vedant by the canal at sunrise", caption: "Sunrise walks" },
+  { src: "/images/concepts/sv-photo-temple.webp", alt: "Shikha and Vedant with tilak after a temple visit", caption: "Blessings first" },
+  { src: "/images/concepts/sv-photo-mirror.webp", alt: "Shikha and Vedant in an old carved mirror", caption: "Us, reflected" },
+  { src: "/images/concepts/sv-photo-hills.webp", alt: "Shikha and Vedant on a hill-station promenade", caption: "Into the hills" },
+];
+
+/** A photo print with a white border, a soft shadow and a handwritten caption. */
+export function Polaroid({ src, alt, caption, className = "", style }: { src: string; alt: string; caption?: string; className?: string; style?: CSSProperties }) {
+  return <figure className={`polaroid ${className}`} style={style}>
+    <img src={src} alt={alt} decoding="async" />
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>;
+}
 
 export const scenes = {
   hills: "/images/concepts/pahadi-wide.webp",
@@ -104,10 +121,10 @@ export function AipanMotif({ className, style }: { className?: string; style?: C
  * colour-graded, with paper grain, the door's painted yellow-red-blue bands traced around it and
  * a breath of light from above so it shares the scene's lighting.
  */
-export function ArchArt({ src, alt, tone = "warm", className = "", style }: { src: string; alt: string; tone?: "warm" | "night"; className?: string; style?: CSSProperties }) {
+export function ArchArt({ src, alt, tone = "warm", className = "", style, position }: { src: string; alt: string; tone?: "warm" | "night"; className?: string; style?: CSSProperties; position?: string }) {
   return <figure className={`arch-art arch-art--${tone} ${className}`} style={style}>
     <div className="arch-art__window">
-      <img src={src} alt={alt} decoding="async" />
+      <img src={src} alt={alt} decoding="async" style={position ? { objectPosition: position } : undefined} />
       <span className="arch-art__light" aria-hidden="true" />
       <span className="arch-art__grain" aria-hidden="true" />
     </div>

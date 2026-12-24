@@ -17,7 +17,7 @@ const variants = [
     art: "/images/concepts/pahadi-haldi-warm.webp",
     tone: "dusk",
     note: "One continuous walk from the misty hills to the painted temple door. Rhododendron branches part as you set off, cloud drifts across each change of place, and a winding hill path draws itself as you go.",
-    motion: ["Scroll moves the camera forward, never jumps", "Haldi, Mehendi and Jaimala appear through the temple arch", "A marigold toran drops at the door"],
+    motion: ["Scroll moves the camera forward, never jumps", "Your photos drift past from the hills; the venue welcomes the baraat", "A marigold toran drops at the door"],
   },
   {
     id: "pahadi-kahani",
@@ -28,7 +28,7 @@ const variants = [
     art: "/images/concepts/pahadi-mehendi-warm.webp",
     tone: "paper",
     note: "An editorial story on warm paper. Your names stand behind the temple in the opening, the invitation inks itself in as it is read, and each celebration opens through a doorway.",
-    motion: ["Layered hero: the temple stands in front of the names", "Each chapter's doorway opens from a slit", "Rising doorways, floating memories and a giant signature"],
+    motion: ["Layered hero: the temple stands in front of the names", "Your photo opens from a doorway to the full screen", "Rising doorways, floating photographs and a giant signature"],
   },
   {
     id: "pahadi-raat",
@@ -39,7 +39,7 @@ const variants = [
     art: "/images/concepts/pahadi-jaimala-night.webp",
     tone: "night",
     note: "The same village temple by moonlight and diya-glow. Scrolling down carries guests sideways through five lamp-lit chapters, and the finale lights one diya for each celebration.",
-    motion: ["Giant letters part as the camera pushes into the night", "Scrolling down travels sideways through the celebrations", "Five diyas light one by one, then the doorway glows"],
+    motion: ["Giant letters part as the camera pushes into the night", "Scrolling down travels sideways through the celebrations", "Your photos hang from fairy lights; five diyas light one by one"],
   },
 ];
 
@@ -49,7 +49,7 @@ export default function GalleryPage() {
       <p className="gallery__brand">VEDIHO <span>✦</span> INVITATIONS</p>
       <p className="gallery__kicker">Shikha &amp; Vedant · 23–24 February 2027 · Hotel Jwalpa Palace, Rudraprayag</p>
       <h1>Three ways to walk<br /><em>to our village temple.</em></h1>
-      <p className="gallery__lede">One Pahadi wedding, three motion styles. Open each on your phone and scroll — every one is built around the same village temple and your Haldi, Mehendi and Jaimala illustrations.</p>
+      <p className="gallery__lede">One Pahadi wedding, three motion styles. Open each on your phone and scroll — every one is built around the same village temple, the venue, your photographs and your Haldi, Mehendi and Jaimala illustrations.</p>
     </header>
     <section className="gallery__list">
       {variants.map((variant) => <article key={variant.id} className={`gallery__card gallery__card--${variant.tone}`}>

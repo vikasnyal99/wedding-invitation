@@ -349,3 +349,36 @@
 }
 
 @media (min-width: 701px) { .pahadi-journey .pj-rail { display: none; } }
+
+/* ---------- Story: their photographs drift toward you from the hills ---------- */
+.pj-chapter--story .pj-copy--story { left: 50%; top: 50%; bottom: auto; width: min(92vw, 640px); text-align: center; transform: translate3d(-50%, calc(-50% + var(--t) * -6vh), 0); text-shadow: 0 4px 30px #0b140ccc; }
+.pj-chapter--story .pj-copy--story .pj-eyebrow { justify-content: center; }
+.pj-chapter--story h2 em { color: var(--gold); font-weight: 400; }
+.pj-photo {
+  --x: 0vw; --y: 0vh; --r: 0deg; --depth: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(130px, min(15vw, 27svh), 250px);
+  opacity: min(1, calc(var(--v) * 1.4));
+  /* Each print starts small in the distance and sweeps past as the walk continues. */
+  transform:
+    translate3d(calc(-50% + var(--x) * (1 + var(--t) * var(--depth) * .9)), calc(-50% + var(--y) * (1 + var(--t) * var(--depth) * .9)), 0)
+    rotate(var(--r))
+    scale(calc(.72 + var(--v) * .28 + max(0, var(--t)) * var(--depth) * .5));
+}
+.pj-photo--0 { --x: -31vw; --y: -17vh; --r: -7deg; --depth: 1.1; }
+.pj-photo--1 { --x: 31vw; --y: -19vh; --r: 6deg; --depth: .8; }
+.pj-photo--2 { --x: -27vw; --y: 21vh; --r: 4deg; --depth: .9; }
+.pj-photo--3 { --x: 28vw; --y: 20vh; --r: -5deg; --depth: 1.2; }
+.pj-venue { margin: 14px 0 0; font: italic 400 1.15rem var(--font-display); color: #fff1d6; }
+
+@media (max-width: 700px) {
+  .pj-photo { width: 34vw; }
+  .pj-photo--0 { --x: -22vw; --y: -27vh; }
+  .pj-photo--1 { --x: 23vw; --y: -25vh; }
+  .pj-photo--2 { --x: -23vw; --y: 25vh; }
+  .pj-photo--3 { --x: 22vw; --y: 27vh; }
+  .pj-chapter--story .pj-copy--story h2 { font-size: clamp(2.5rem, 11vw, 3.4rem); }
+  .pj-venue { font-size: 1rem; margin-top: 10px; }
+}
