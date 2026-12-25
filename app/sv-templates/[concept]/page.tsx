@@ -8,7 +8,7 @@ import { previewInvitation } from "@/lib/invitations";
 const variants = {
   pahadi: "Pahadi Yatra",
   "pahadi-kahani": "Pahadi Kahani",
-  "pahadi-raat": "Pahadi Deepotsav",
+  "pahadi-raat": "Pahadi Prabhat",
 } as const;
 type Variant = keyof typeof variants;
 

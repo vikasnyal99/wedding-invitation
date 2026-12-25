@@ -33,13 +33,13 @@ const variants = [
   {
     id: "pahadi-raat",
     number: "03",
-    title: "Pahadi Deepotsav",
-    subtitle: "A night of lamps",
+    title: "Pahadi Prabhat",
+    subtitle: "A morning in the hills",
     image: "/images/concepts/pahadi-door.webp",
-    art: "/images/concepts/pahadi-jaimala-night.webp",
-    tone: "night",
-    note: "The same village temple by moonlight and diya-glow. Scrolling down carries guests sideways through five lamp-lit chapters, and the finale lights one diya for each celebration.",
-    motion: ["Giant letters part as the camera pushes into the night", "Scrolling down travels sideways through the celebrations", "Your photos hang from fairy lights; five diyas light one by one"],
+    art: "/images/concepts/pahadi-jaimala-warm.webp",
+    tone: "morning",
+    note: "The same village temple in bright morning sun and mist. Scrolling down carries guests sideways through five sunlit chapters, and the finale lights one aarti diya for each celebration.",
+    motion: ["Giant letters part as the camera pushes towards the rising sun", "Scrolling down travels sideways through the celebrations", "Your photos hang from a marigold string; five diyas light one by one"],
   },
 ];
 

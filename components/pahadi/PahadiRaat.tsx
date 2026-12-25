@@ -27,25 +27,25 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
 
   const letters = `${invitation.bride}·${invitation.groom}`.toUpperCase().split("");
 
-  return <main ref={rootRef} className="pahadi-raat" aria-label="Pahadi Deepotsav wedding invitation">
-    <div className="pr-air" aria-hidden="true"><JourneyAtmosphere variant="night" speedRef={speedRef} /></div>
+  return <main ref={rootRef} className="pahadi-raat" aria-label="Pahadi Prabhat wedding invitation">
+    <div className="pr-air" aria-hidden="true"><JourneyAtmosphere variant="pahadi" speedRef={speedRef} /></div>
 
     <nav className="pr-nav" aria-label="Sample navigation">
       <Link href="/sv-templates">← All styles</Link>
-      <span>DEEPOTSAV <i>✦</i> {invitation.dateLabel?.toUpperCase()}</span>
+      <span>PRABHAT <i>✦</i> {invitation.dateLabel?.toUpperCase()}</span>
     </nav>
 
-    {/* 1 — Night over the hills: giant letters, numbered chapters, the camera pushes in. */}
+    {/* 1 — Morning over the hills: giant letters, numbered chapters, the camera pushes in. */}
     <section className="pr-hero" data-scroll>
       <div className="pr-hero__sticky">
-        <div className="pr-night pr-hero__scene" style={{ backgroundImage: `url('${scenes.hills}')` }} aria-hidden="true">
+        <div className="pr-scene pr-hero__scene" style={{ backgroundImage: `url('${scenes.hills}')` }} aria-hidden="true">
           <span className="pr-glow pr-glow--door" />
           <span className="pr-glow pr-glow--shrines" />
         </div>
-        <div className="pr-moon" aria-hidden="true" />
+        <div className="pr-sun" aria-hidden="true"><span className="pr-sun__rays" /></div>
         <div className="pr-hero__head">
-          <p className="pr-eyebrow">A night of lamps in our village</p>
-          <h1>Where every diya<br /><em>lights the way home.</em></h1>
+          <p className="pr-eyebrow">A morning in our village</p>
+          <h1>Where the first light<br /><em>finds the way home.</em></h1>
         </div>
         <p className="pr-letters" aria-label={`${invitation.bride} and ${invitation.groom}`}>
           {letters.map((letter, i) => <span key={i} aria-hidden="true" style={{ "--i": i - (letters.length - 1) / 2 } as CSSProperties}>{letter === "·" ? "✦" : letter}</span>)}
@@ -56,7 +56,7 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
       </div>
     </section>
 
-    {/* 2 — The celebrations travel sideways past you, one lamp-lit panel at a time. */}
+    {/* 2 — The celebrations travel sideways past you, one sunlit panel at a time. */}
     <section className="pr-track" data-scroll style={{ "--panels": events.length } as CSSProperties}>
       <div className="pr-track__sticky">
         <div className="pr-track__rail">
@@ -64,7 +64,7 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
             const art = eventArt[event.title];
             const [day, time] = (event.detail ?? "").split(" · ");
             return <article key={event.title} className="pr-panel" style={{ "--k": index } as CSSProperties}>
-              <div className="pr-night pr-panel__scene" style={{ backgroundImage: `url('${panelScene[index]}')` }} aria-hidden="true" />
+              <div className="pr-scene pr-panel__scene" style={{ backgroundImage: `url('${panelScene[index]}')` }} aria-hidden="true" />
               <span className="pr-panel__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <div className="pr-panel__copy">
                 <p className="pr-eyebrow">{day}</p>
@@ -75,7 +75,7 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
               </div>
               <div className="pr-panel__art">
                 <span className="pr-panel__halo" aria-hidden="true" />
-                <ArchArt tone="night" src={art?.night ?? panelSceneArt[event.title] ?? scenes.door} alt={art?.alt ?? `${event.title} at the village temple`} className={art ? "" : "is-scene"} position={art?.position} />
+                <ArchArt tone="warm" src={art?.warm ?? panelSceneArt[event.title] ?? scenes.door} alt={art?.alt ?? `${event.title} at the village temple`} className={art ? "" : "is-scene"} position={art?.position} />
                 <Diya className="pr-panel__diya pr-panel__diya--l" />
                 <Diya className="pr-panel__diya pr-panel__diya--r" />
               </div>
@@ -88,10 +88,10 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
       </div>
     </section>
 
-    {/* 2b — Their photographs hang from a string of fairy lights and swing into the light. */}
+    {/* 2b — Their photographs hang from a marigold string and swing into the light. */}
     <section className="pr-memories" data-scroll>
       <div className="pr-memories__head">
-        <p className="pr-eyebrow">Before the lamps were lit</p>
+        <p className="pr-eyebrow">Before the morning bells</p>
         <h2>Little moments, <em>one long road home.</em></h2>
       </div>
       <div className="pr-memories__line">
@@ -104,10 +104,10 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
       </div>
     </section>
 
-    {/* 3 — Deepotsav: one diya for each celebration, then the doorway glows. */}
+    {/* 3 — Morning aarti: one diya for each celebration, then the doorway glows. */}
     <section ref={finalRef} className="pr-final" data-scroll>
       <div className="pr-final__sticky">
-        <div className="pr-night pr-final__door" style={{ backgroundImage: `url('${scenes.door}')` }} aria-hidden="true">
+        <div className="pr-scene pr-final__door" style={{ backgroundImage: `url('${scenes.door}')` }} aria-hidden="true">
           <span className="pr-glow pr-glow--doorway" style={{ opacity: lit / Math.max(1, events.length) }} />
         </div>
         <ul className="pr-diyas" aria-label="The celebrations">
