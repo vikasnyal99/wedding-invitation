@@ -64,9 +64,6 @@
 .pk-hero__copy { position: absolute; z-index: 4; left: 0; right: 0; bottom: 15%; text-align: center; color: #fff7e6; text-shadow: 0 2px 16px #1d0f06; opacity: calc(1 - var(--pp, 0) * 3); }
 .pk-hero__eyebrow { margin: 0 0 8px; font: 600 10.5px var(--font-body), Arial, sans-serif; letter-spacing: .3em; text-transform: uppercase; }
 .pk-hero__date { margin: 0; font: italic 400 clamp(1.15rem, 1.8vw, 1.6rem) var(--font-display); }
-.pk-hero__cue { position: absolute; z-index: 4; left: 0; right: 0; bottom: 4%; display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0; font: 600 9.5px var(--font-body), Arial, sans-serif; letter-spacing: .26em; text-transform: uppercase; color: #fff7e6; opacity: calc(1 - var(--pp, 0) * 6); }
-.pk-hero__cue span { order: 2; width: 1px; height: 34px; background: linear-gradient(#fff7e6, transparent); animation: pk-cue 1.8s ease-in-out infinite; transform-origin: top; }
-@keyframes pk-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
 .pk-hero__fade { position: absolute; inset: 0; z-index: 5; background: var(--cream); opacity: clamp(0, calc((var(--pp, 0) - .74) * 4), 1); pointer-events: none; }
 
 /* ---------- 2. Intro, inked in as you read ---------- */
@@ -237,6 +234,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pk-hero__cue span { animation: none; }
   .pk-air { display: none; }
 }

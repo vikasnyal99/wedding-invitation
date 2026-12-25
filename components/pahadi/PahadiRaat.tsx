@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Invitation } from "@/lib/invitations";
 import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
 import { ArchArt, Diya, Polaroid, couplePhotos, eventArt, scenes, useScrollScene } from "@/components/pahadi/shared";
+import ScrollGuide from "@/components/pahadi/ScrollGuide";
 import "@/app/sv-templates/pahadi-raat.css";
 
 // Backdrops differ from what is shown inside each arch, so no view is shown twice at once.
@@ -29,6 +30,8 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
 
   return <main ref={rootRef} className="pahadi-raat" aria-label="Pahadi Prabhat wedding invitation">
     <div className="pr-air" aria-hidden="true"><JourneyAtmosphere variant="pahadi" speedRef={speedRef} /></div>
+
+    <ScrollGuide rootRef={rootRef} />
 
     <nav className="pr-nav" aria-label="Sample navigation">
       <Link href="/sv-templates">← All styles</Link>

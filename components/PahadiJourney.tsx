@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import ScrollGuide from "@/components/pahadi/ScrollGuide";
 import Link from "next/link";
 import type { Invitation } from "@/lib/invitations";
 import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
@@ -153,6 +154,12 @@ export default function PahadiJourney({ invitation }: { invitation: Invitation }
     window.scrollTo({ top: point * max, behavior: reduced ? "auto" : "smooth" });
   };
 
+  // A tap glides to the middle of the next chapter, where its words are fully shown.
+  const chapterStops = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    return chapters.map((chapter, index) => (index === chapters.length - 1 ? 1 : index === 0 ? 0 : (chapter.from + chapter.to) / 2) * max);
+  };
+
   const chapterRef = (index: number) => (element: HTMLElement | null) => { chapterRefs.current[index] = element; };
 
   return <main className="pahadi-scroll" style={{ height: `${SCROLL_SCREENS * 100}svh` }} aria-label="Pahadi wedding invitation">
@@ -256,7 +263,7 @@ export default function PahadiJourney({ invitation }: { invitation: Invitation }
         </ol>
         <span className="pj-rail__track" aria-hidden="true"><span /></span>
       </nav>
-      <p className="pj-hint" aria-hidden="true"><span className="pj-hint__line" /><span className="pj-hint__desktop">Scroll to walk the path</span><span className="pj-hint__touch">Swipe up to walk the path</span></p>
+      <ScrollGuide className="pj-guide" stops={chapterStops} />
     </div>
   </main>;
 }

@@ -161,3 +161,11 @@
 /* In daylight the diya row sits on a band of mist so it does not melt into the painted door. */
 .pr-diyas { padding: 12px clamp(18px, 3vw, 40px) 10px; border-radius: 999px; background: #fff7eadd; border: 1px solid #b3541b33; box-shadow: 0 14px 40px #5a2a1426; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 @media (max-width: 700px) { .pr-diyas { padding: 10px 12px 8px; } }
+
+/* Room at the bottom centre for the doorway guide. */
+.pr-letters { bottom: calc(13% + 40px); }
+.pr-index { bottom: calc(6% + 46px); }
+@media (max-width: 700px) {
+  .pr-letters { bottom: calc(16% + 44px); }
+  .pr-index { bottom: calc(5% + 50px); }
+}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Invitation } from "@/lib/invitations";
 import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
 import { AipanMotif, ArchArt, BuranshBranch, MarigoldToran, Polaroid, couplePhotos, eventArt, scenes, useScrollScene } from "@/components/pahadi/shared";
+import ScrollGuide from "@/components/pahadi/ScrollGuide";
 import "@/app/sv-templates/pahadi-kahani.css";
 
 /** The main temple of the terrace view, traced so it can stand in front of the names. */
@@ -33,6 +34,7 @@ export default function PahadiKahani({ invitation }: { invitation: Invitation })
   const intro = `Together with our families, we invite you home to the hills — to laugh through the haldi, sing through the mehendi, welcome the baraat, and stand beside us as we take our pheras.`.split(" ");
 
   return <main ref={rootRef} className="pahadi-kahani" aria-label="Pahadi Kahani wedding invitation">
+    <ScrollGuide rootRef={rootRef} />
     <div className="pk-air" aria-hidden="true"><JourneyAtmosphere variant="pahadi" speedRef={speedRef} /></div>
 
     <nav className="pk-nav" aria-label="Sample navigation">
@@ -59,7 +61,6 @@ export default function PahadiKahani({ invitation }: { invitation: Invitation })
           <p className="pk-hero__eyebrow">From our village temple · Uttarakhand</p>
           <p className="pk-hero__date">{invitation.dateLabel} · {invitation.venueLabel}</p>
         </div>
-        <p className="pk-hero__cue" aria-hidden="true"><span />Scroll to begin our story</p>
         <div className="pk-hero__fade" aria-hidden="true" />
       </div>
     </section>
@@ -73,7 +74,7 @@ export default function PahadiKahani({ invitation }: { invitation: Invitation })
     </section>
 
     {/* 2b — A photograph of the two of them opens from a doorway to the full screen. */}
-    <section className="pk-reveal" data-scroll>
+    <section className="pk-reveal" data-scroll data-guide="0.8">
       <div className="pk-reveal__sticky">
         <div className="pk-reveal__frame">
           <img src={couplePhotos[0].src} alt={couplePhotos[0].alt} decoding="async" />
@@ -90,7 +91,7 @@ export default function PahadiKahani({ invitation }: { invitation: Invitation })
       const art = eventArt[event.title];
       const scene = sceneForEvent[event.title];
       const [day, time] = (event.detail ?? "").split(" · ");
-      return <section key={event.title} className={`pk-chapter pk-chapter--${index % 2 ? "right" : "left"} pk-chapter--${index}`} data-scroll>
+      return <section key={event.title} className={`pk-chapter pk-chapter--${index % 2 ? "right" : "left"} pk-chapter--${index}`} data-scroll data-guide="0.55">
         <div className="pk-chapter__sticky">
           <span className="pk-chapter__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
           <div className="pk-chapter__art">

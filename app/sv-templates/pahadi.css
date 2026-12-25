@@ -248,31 +248,7 @@
 .pj-rail__track { position: relative; height: 2px; margin: 0 9px; background: #fff3d440; border-radius: 2px; overflow: hidden; }
 .pj-rail__track span { position: absolute; inset: 0; background: linear-gradient(90deg, #f2c47f, #ffe2a8); transform-origin: 0 50%; transform: scaleX(var(--p)); }
 
-.pj-hint {
-  position: absolute;
-  z-index: 7;
-  left: 50%;
-  bottom: 108px;
-  margin: 0;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  font: 600 9.5px var(--font-body), Arial, sans-serif;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-shadow: 0 2px 12px #0a120b;
-  opacity: calc(1 - var(--p) * 30);
-  pointer-events: none;
-}
-.pj-hint__touch { display: none; }
-@media (hover: none) and (pointer: coarse) { .pj-hint__desktop { display: none; } .pj-hint__touch { display: inline; } }
 .pj-rail__label { white-space: nowrap; }
-.pj-hint__line { position: relative; width: 1px; height: 34px; background: #fff3d433; overflow: hidden; order: 2; }
-.pj-hint__line::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: #ffe2a8; animation: pj-hint 1.8s ease-in-out infinite; }
-@keyframes pj-hint { to { top: 100%; } }
 
 /* ---------- Phones ---------- */
 @media (max-width: 700px) {
@@ -318,7 +294,6 @@
   .pj-rail button { padding: 7px; }
   .pj-rail__label { display: none; }
   .pj-rail li.is-active .pj-rail__label { display: inline; font-size: 8.5px; letter-spacing: .12em; }
-  .pj-hint { bottom: calc(96px + env(safe-area-inset-bottom)); font-size: 8.5px; letter-spacing: .17em; }
 }
 @media (max-width: 700px) and (max-height: 720px) {
   .pj-art { width: min(56vw, 36svh); top: 62px; }
@@ -343,7 +318,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pj-scene__img, .pj-mist, .pj-doorglow, .pj-final__mark, .pj-hint__line::after { animation: none; }
+  .pj-scene__img, .pj-mist, .pj-doorglow, .pj-final__mark { animation: none; }
   .pj-veil { display: none; }
   .pj-copy { filter: none; }
 }
@@ -382,3 +357,6 @@
   .pj-chapter--story .pj-copy--story h2 { font-size: clamp(2.5rem, 11vw, 3.4rem); }
   .pj-venue { font-size: 1rem; margin-top: 10px; }
 }
+
+/* The doorway guide sits just above the chapter rail on phones. */
+@media (max-width: 700px) { .pahadi-journey .scroll-guide { --guide-bottom: calc(74px + env(safe-area-inset-bottom)); width: 96px; } }
