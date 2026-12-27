@@ -63,8 +63,17 @@
 .pr-panel__diya { position: absolute; bottom: -4%; width: 22%; }
 .pr-panel__diya--l { left: -12%; }
 .pr-panel__diya--r { right: -12%; }
-.pr-track__progress { position: absolute; z-index: 4; left: 50%; bottom: 34px; display: flex; gap: 10px; transform: translateX(-50%); }
-.pr-track__progress span { width: 34px; height: 2px; background: #2b1a1226; overflow: hidden; position: relative; }
+/* Sideways controls: arrows either side of the progress bars; every bar can be tapped too. */
+.pr-track__sticky { touch-action: pan-y; overscroll-behavior-x: none; }
+.pr-track__controls { position: absolute; z-index: 4; left: 50%; bottom: 22px; display: flex; align-items: center; gap: 12px; transform: translateX(-50%); }
+.pr-track__progress { display: flex; gap: 4px; }
+.pr-track__dot { padding: 14px 3px; border: 0; background: none; cursor: pointer; display: block; }
+.pr-track__dot:focus-visible, .pr-track__arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+.pr-track__arrow { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid #b3541b66; background: #fff7eadd; color: var(--gold); cursor: pointer; box-shadow: 0 6px 18px #5a2a1426; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: opacity .4s ease, transform .3s ease, background .3s ease; }
+.pr-track__arrow:hover { background: #fff; transform: scale(1.06); }
+.pr-track__arrow:disabled { opacity: .3; cursor: default; transform: none; }
+.pr-track__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pr-track__progress span { display: block; width: 34px; height: 3px; border-radius: 2px; background: #2b1a1226; overflow: hidden; position: relative; }
 .pr-track__progress span::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform-origin: 0 50%; transform: scaleX(clamp(0, calc(var(--at) - var(--k) + 1), 1)); }
 
 /* ---------- 3. Morning aarti finale ---------- */
@@ -99,7 +108,7 @@
   .pr-panel__time { margin-top: 14px; font-size: 9px; letter-spacing: .1em; }
   .pr-panel__number { font-size: 70vw; top: 30%; }
   .pr-panel__scene::after { background: linear-gradient(180deg, #fff7ea66 0%, #fff7ea22 30%, #fff7eacc 56%, #fff7eaf5 72%); }
-  .pr-track__progress { bottom: 26px; }
+  .pr-track__controls { bottom: 16px; gap: 8px; }
   .pr-track__progress span { width: 22px; }
 
   .pr-diyas { gap: 8px; }

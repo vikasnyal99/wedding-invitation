@@ -6,6 +6,7 @@ import type { Invitation } from "@/lib/invitations";
 import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
 import { ArchArt, Diya, Polaroid, couplePhotos, eventArt, scenes, useScrollScene } from "@/components/pahadi/shared";
 import ScrollGuide from "@/components/pahadi/ScrollGuide";
+import { useSidewaysTrack } from "@/components/pahadi/useSidewaysTrack";
 import "@/app/sv-templates/pahadi-raat.css";
 
 // Backdrops differ from what is shown inside each arch, so no view is shown twice at once.
@@ -18,6 +19,9 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
   const speedRef = useRef(0);
   const [lit, setLit] = useState(0);
   const events = invitation.events ?? [];
+  const trackRef = useRef<HTMLElement>(null);
+  const trackStickyRef = useRef<HTMLDivElement>(null);
+  const track = useSidewaysTrack(trackRef, trackStickyRef, events.length);
 
   useScrollScene(rootRef, ({ velocity }) => {
     speedRef.current = Math.max(-2, Math.min(2, velocity * 1.4));
@@ -59,9 +63,10 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
       </div>
     </section>
 
-    {/* 2 — The celebrations travel sideways past you, one sunlit panel at a time. */}
-    <section className="pr-track" data-scroll style={{ "--panels": events.length } as CSSProperties}>
-      <div className="pr-track__sticky">
+    {/* 2 — The celebrations travel sideways past you, one sunlit panel at a time. Scrolling down moves
+        them; guests can also swipe them left/right, or use the arrows and bars. */}
+    <section ref={trackRef} className="pr-track" data-scroll style={{ "--panels": events.length } as CSSProperties}>
+      <div ref={trackStickyRef} className="pr-track__sticky">
         <div className="pr-track__rail">
           {events.map((event, index) => {
             const art = eventArt[event.title];
@@ -85,9 +90,17 @@ export default function PahadiRaat({ invitation }: { invitation: Invitation }) {
             </article>;
           })}
         </div>
-        <div className="pr-track__progress" aria-hidden="true">
-          {events.map((event, i) => <span key={event.title} style={{ "--k": i } as CSSProperties} />)}
-        </div>
+        <nav className="pr-track__controls" aria-label="Celebrations">
+          <button type="button" className="pr-track__arrow" onClick={() => track.goTo(track.active - 1)} disabled={track.active === 0} aria-label="Previous celebration">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+          </button>
+          <div className="pr-track__progress">
+            {events.map((event, i) => <button key={event.title} type="button" className="pr-track__dot" onClick={() => track.goTo(i)} aria-label={`Show ${event.title}`} aria-current={i === track.active ? "step" : undefined}><span style={{ "--k": i } as CSSProperties} /></button>)}
+          </div>
+          <button type="button" className="pr-track__arrow" onClick={() => track.goTo(track.active + 1)} disabled={track.active === events.length - 1} aria-label="Next celebration">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+          </button>
+        </nav>
       </div>
     </section>
 
