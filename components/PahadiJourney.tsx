@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Countdown from "@/components/pahadi/Countdown";
 import ScrollGuide from "@/components/pahadi/ScrollGuide";
 import Link from "next/link";
 import type { Invitation } from "@/lib/invitations";
@@ -10,6 +11,8 @@ import "@/app/sv-templates/pahadi.css";
 
 /** How many screen-heights of scrolling the walk from the hills to the temple door takes. */
 const SCROLL_SCREENS = 9;
+
+const storyPhotos = [couplePhotos.river, couplePhotos.saree, couplePhotos.cafe, couplePhotos.canal, couplePhotos.mussoorie, couplePhotos.temple];
 /** Progress spent cross-fading (and zooming through) from one scene into the next. */
 const OVERLAP = 0.05;
 /** Progress spent fading a chapter in or out. */
@@ -199,9 +202,10 @@ export default function PahadiJourney({ invitation }: { invitation: Invitation }
             <p className="pj-body">{invitation.bride} &amp; {invitation.groom} invite you to walk the path to their wedding.</p>
             <span className="pj-date">{invitation.dateLabel}</span>
           </div>
+          {invitation.countdownTo && <Countdown target={invitation.countdownTo} className="pj-countdown" />}
         </section>;
         if (chapter.id === "story") return <section key={chapter.id} ref={chapterRef(index)} className="pj-chapter pj-chapter--story">
-          {couplePhotos.slice(0, 4).map((photo, i) => <Polaroid key={photo.src} {...photo} className={`pj-photo pj-photo--${i}`} />)}
+          {storyPhotos.map((photo, i) => <Polaroid key={photo.src} {...photo} className={`pj-photo pj-photo--${i}`} />)}
           <div className="pj-copy pj-copy--story">
             <p className="pj-eyebrow">Before the path <b>·</b> us</p>
             <h2>Two hearts,<br /><em>one path home.</em></h2>

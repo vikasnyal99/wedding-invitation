@@ -12,20 +12,33 @@ export const eventArt: Record<string, { warm: string; night: string; alt: string
   Mehendi: { warm: "/images/concepts/pahadi-mehendi-warm.webp", night: "/images/concepts/pahadi-mehendi-night.webp", alt: "Illustration of the groom drawing a mehendi heart on the bride's palm" },
   "Baraat Welcome": { warm: "/images/concepts/pahadi-venue.webp", night: "/images/concepts/pahadi-venue-night.webp", alt: "Hotel Jwalpa Palace, Rudraprayag, dressed in marigolds for the baraat", position: "50% 50%" },
   "Vivaah Sanskaar": { warm: "/images/concepts/pahadi-jaimala-warm.webp", night: "/images/concepts/pahadi-jaimala-night.webp", alt: "Illustration of the bride placing the jaimala on the groom" },
+  Doli: { warm: "/images/concepts/pahadi-home-gate.webp", night: "/images/concepts/pahadi-home-gate.webp", alt: "The wooden gate of the family home, dressed with marigolds, lights and diyas", position: "50% 50%" },
 };
 
-/** Photographs of Shikha and Vedant, warm-graded to sit with the paintings. */
-export const couplePhotos = [
-  { src: "/images/concepts/sv-photo-canal.webp", alt: "Shikha and Vedant by the canal at sunrise", caption: "Sunrise walks" },
-  { src: "/images/concepts/sv-photo-temple.webp", alt: "Shikha and Vedant with tilak after a temple visit", caption: "Blessings first" },
-  { src: "/images/concepts/sv-photo-mirror.webp", alt: "Shikha and Vedant in an old carved mirror", caption: "Us, reflected" },
-  { src: "/images/concepts/sv-photo-hills.webp", alt: "Shikha and Vedant on a hill-station promenade", caption: "Into the hills" },
-];
+/** Photographs of Shikha and Vedant, warm-graded to sit with the paintings and cropped 4:5 around both faces. */
+export const couplePhotos = {
+  saree: { src: "/images/concepts/sv-photo-saree.webp", alt: "Shikha in a blue and pink saree beside Vedant in a patterned bandhgala", caption: "Side by side" },
+  river: { src: "/images/concepts/sv-photo-river.webp", alt: "Shikha and Vedant smiling by a wide river", caption: "By the river" },
+  cafe: { src: "/images/concepts/sv-photo-cafe.webp", alt: "Shikha holding sunflowers with Vedant beside her", caption: "Sunflower days" },
+  rooftop: { src: "/images/concepts/sv-photo-rooftop.webp", alt: "Shikha and Vedant hugging under a clear blue sky", caption: "Under one sky" },
+  mussoorie: { src: "/images/concepts/sv-photo-mussoorie.webp", alt: "Shikha and Vedant in Mussoorie", caption: "Mountain air" },
+  sunlit: { src: "/images/concepts/sv-photo-sunlit.webp", alt: "Shikha and Vedant laughing in the sunlight", caption: "Easy smiles" },
+  canal: { src: "/images/concepts/sv-photo-canal.webp", alt: "Shikha and Vedant by the canal at sunrise", caption: "Sunrise walks" },
+  temple: { src: "/images/concepts/sv-photo-temple.webp", alt: "Shikha and Vedant with tilak after a temple visit", caption: "Blessings first" },
+  hills: { src: "/images/concepts/sv-photo-hills.webp", alt: "Shikha and Vedant on a hill-station promenade", caption: "Into the hills" },
+} as const;
+
+/** One full-screen photograph, with a separate picture for upright and wide screens so neither face is ever cropped. */
+export const togetherPhoto = {
+  wide: "/images/concepts/sv-photo-together-wide.webp",
+  tall: "/images/concepts/sv-photo-together-tall.webp",
+  alt: "Shikha and Vedant together",
+};
 
 /** A photo print with a white border, a soft shadow and a handwritten caption. */
 export function Polaroid({ src, alt, caption, className = "", style }: { src: string; alt: string; caption?: string; className?: string; style?: CSSProperties }) {
   return <figure className={`polaroid ${className}`} style={style}>
-    <img src={src} alt={alt} decoding="async" />
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
     {caption && <figcaption>{caption}</figcaption>}
   </figure>;
 }

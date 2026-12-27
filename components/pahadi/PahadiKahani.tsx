@@ -4,26 +4,23 @@ import { useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import type { Invitation } from "@/lib/invitations";
 import JourneyAtmosphere from "@/components/journey/JourneyAtmosphere";
-import { AipanMotif, ArchArt, BuranshBranch, MarigoldToran, Polaroid, couplePhotos, eventArt, scenes, useScrollScene } from "@/components/pahadi/shared";
+import { AipanMotif, ArchArt, BuranshBranch, MarigoldToran, Polaroid, couplePhotos, eventArt, scenes, togetherPhoto, useScrollScene } from "@/components/pahadi/shared";
+import Countdown from "@/components/pahadi/Countdown";
 import ScrollGuide from "@/components/pahadi/ScrollGuide";
 import "@/app/sv-templates/pahadi-kahani.css";
 
 /** The main temple of the terrace view, traced so it can stand in front of the names. */
 const TEMPLE_SILHOUETTE = "polygon(43.3% 2.4%, 44.3% 8.5%, 46.5% 11.5%, 49.8% 13.6%, 50.2% 15.8%, 48.8% 16.6%, 49.2% 19.8%, 50.6% 22.5%, 52.2% 30%, 53.2% 36.5%, 55.8% 38.5%, 58.6% 42.8%, 57.6% 44.6%, 57.2% 46%, 57.2% 60.5%, 60% 62.5%, 60% 66.5%, 26.6% 66.5%, 26.6% 62.5%, 30.4% 60%, 30.4% 47.5%, 27.6% 46.8%, 29.6% 43.2%, 33.6% 41.6%, 34.4% 36%, 35.6% 29.5%, 36.8% 22.5%, 37.8% 19.8%, 37.6% 16.6%, 36.4% 15.8%, 36.8% 13.6%, 40.2% 11.5%, 42.3% 8.5%)";
 
-/** Events without an illustration are told through the temple itself. */
-const sceneForEvent: Record<string, { src: string; alt: string }> = {
-  Doli: { src: scenes.door, alt: "The painted temple doorway" },
-};
-
-// Their photographs float at different depths over a painted sky; the hills and door paintings sit furthest back.
+// Their photographs float at different depths over a painted sky, kept clear of the words in the middle.
+// `mx`/`my` are the phone positions, where prints are larger and sit in pairs above and below the words.
 const collage = [
-  { kind: "scene", src: scenes.hills, x: 3, y: 6, w: 24, speed: 0.45, r: -3 },
-  { kind: "photo", photo: 1, x: 71, y: 3, w: 17, speed: 1.15, r: 5 },
-  { kind: "photo", photo: 2, x: 78, y: 52, w: 16, speed: 0.85, r: -4 },
-  { kind: "photo", photo: 3, x: 6, y: 55, w: 17, speed: 1.3, r: 4 },
-  { kind: "scene", src: scenes.door, x: 40, y: 76, w: 19, speed: 0.4, r: 1 },
-  { kind: "scene", src: "/images/concepts/pahadi-venue.webp", x: 38, y: -6, w: 22, speed: 0.7, r: -1 },
+  { kind: "scene", src: scenes.hills, x: 36, y: 5, w: 26, speed: 0.4, r: -2, mx: 26, my: 2 },
+  { kind: "photo", photo: "rooftop", x: 6, y: 8, w: 17, speed: 0.9, r: -5, mx: 4, my: 13 },
+  { kind: "photo", photo: "river", x: 76, y: 10, w: 17, speed: 0.75, r: 5, mx: 55, my: 17 },
+  { kind: "photo", photo: "sunlit", x: 10, y: 60, w: 16, speed: 0.8, r: 4, mx: 5, my: 62 },
+  { kind: "photo", photo: "hills", x: 42, y: 72, w: 15, speed: 0.6, r: -2, mx: 32, my: 82 },
+  { kind: "photo", photo: "cafe", x: 73, y: 62, w: 17, speed: 0.95, r: -4, mx: 56, my: 65 },
 ] as const;
 
 export default function PahadiKahani({ invitation }: { invitation: Invitation }) {
@@ -60,6 +57,7 @@ export default function PahadiKahani({ invitation }: { invitation: Invitation })
           <h1 className="pk-sr">Shikha &amp; Vedant</h1>
           <p className="pk-hero__eyebrow">From our village temple · Uttarakhand</p>
           <p className="pk-hero__date">{invitation.dateLabel} · {invitation.venueLabel}</p>
+          {invitation.countdownTo && <Countdown target={invitation.countdownTo} className="pk-hero__countdown" />}
         </div>
         <div className="pk-hero__fade" aria-hidden="true" />
       </div>
@@ -77,7 +75,10 @@ export default function PahadiKahani({ invitation }: { invitation: Invitation })
     <section className="pk-reveal" data-scroll data-guide="0.8">
       <div className="pk-reveal__sticky">
         <div className="pk-reveal__frame">
-          <img src={couplePhotos[0].src} alt={couplePhotos[0].alt} decoding="async" />
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcSet={togetherPhoto.tall} />
+            <img src={togetherPhoto.wide} alt={togetherPhoto.alt} decoding="async" />
+          </picture>
         </div>
         <div className="pk-reveal__copy">
           <p>{invitation.bride} &amp; {invitation.groom}</p>
@@ -89,13 +90,12 @@ export default function PahadiKahani({ invitation }: { invitation: Invitation })
     {/* 3 — Five chapters, each opening through the temple doorway. */}
     {events.map((event, index) => {
       const art = eventArt[event.title];
-      const scene = sceneForEvent[event.title];
       const [day, time] = (event.detail ?? "").split(" · ");
       return <section key={event.title} className={`pk-chapter pk-chapter--${index % 2 ? "right" : "left"} pk-chapter--${index}`} data-scroll data-guide="0.55">
         <div className="pk-chapter__sticky">
           <span className="pk-chapter__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
           <div className="pk-chapter__art">
-            {art ? <ArchArt src={art.warm} alt={art.alt} position={art.position} /> : scene ? <ArchArt src={scene.src} alt={scene.alt} /> : null}
+            {art && <ArchArt src={art.warm} alt={art.alt} position={art.position} />}
           </div>
           <div className="pk-chapter__copy">
             <p className="pk-chapter__eyebrow">Chapter {String(index + 1).padStart(2, "0")} <b>·</b> {day}</p>
@@ -114,7 +114,7 @@ export default function PahadiKahani({ invitation }: { invitation: Invitation })
       <div className="pk-glance__row">
         {events.map((event, index) => {
           const art = eventArt[event.title];
-          const src = art?.warm ?? sceneForEvent[event.title]?.src ?? scenes.door;
+          const src = art?.warm ?? scenes.door;
           return <div key={event.title} className="pk-glance__card" style={{ "--speed": [0.6, 1.25, 0.85, 1.4, 0.7][index] } as CSSProperties}>
             <div className="pk-glance__door" style={{ backgroundImage: `url('${src}')` }} />
             <strong>{event.title.replace(" Welcome", "")}</strong>
@@ -127,7 +127,7 @@ export default function PahadiKahani({ invitation }: { invitation: Invitation })
     {/* 5 — Our village: memories floating at different depths. */}
     <section className="pk-collage" data-scroll>
       {collage.map((item, index) => {
-        const style = { "--x": `${item.x}%`, "--y": `${item.y}%`, "--w": `${item.w}vw`, "--speed": item.speed, "--r": `${item.r}deg` } as CSSProperties;
+        const style = { "--x": `${item.x}%`, "--y": `${item.y}%`, "--w": `${item.w}vw`, "--speed": item.speed, "--r": `${item.r}deg`, "--mx": `${item.mx}%`, "--my": `${item.my}%` } as CSSProperties;
         if (item.kind === "photo") return <Polaroid key={index} {...couplePhotos[item.photo]} className="pk-collage__item pk-collage__item--photo" style={style} />;
         return <div key={index} className="pk-collage__item" style={{ ...style, backgroundImage: `url('${item.src}')` }} aria-hidden="true" />;
       })}

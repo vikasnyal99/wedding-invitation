@@ -178,3 +178,11 @@
   .pr-letters { bottom: calc(16% + 44px); }
   .pr-index { bottom: calc(5% + 50px); }
 }
+
+/* Two strings of prints, one below the other. */
+.pr-memories__line + .pr-memories__line { margin-top: clamp(56px, 11svh, 110px); }
+@media (max-width: 700px) { .pr-memories__line + .pr-memories__line { margin-top: 16px; } }
+
+/* ---------- Countdown under the headline ---------- */
+.pr-hero__countdown { --countdown-accent: var(--gold); margin-top: clamp(14px, 3svh, 30px); color: var(--ink); }
+.pr-hero__countdown .countdown__unit:first-child { width: auto; padding-right: clamp(14px, 1.4vw, 20px); justify-items: start; }

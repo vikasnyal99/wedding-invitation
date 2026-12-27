@@ -342,21 +342,39 @@
     rotate(var(--r))
     scale(calc(.72 + var(--v) * .28 + max(0, var(--t)) * var(--depth) * .5));
 }
-.pj-photo--0 { --x: -31vw; --y: -17vh; --r: -7deg; --depth: 1.1; }
-.pj-photo--1 { --x: 31vw; --y: -19vh; --r: 6deg; --depth: .8; }
-.pj-photo--2 { --x: -27vw; --y: 21vh; --r: 4deg; --depth: .9; }
-.pj-photo--3 { --x: 28vw; --y: 20vh; --r: -5deg; --depth: 1.2; }
+.pj-photo--0 { --x: -34vw; --y: -21vh; --r: -7deg; --depth: 1.1; }
+.pj-photo--1 { --x: 30vw; --y: -22vh; --r: 6deg; --depth: .8; }
+.pj-photo--2 { --x: -30vw; --y: 23vh; --r: 5deg; --depth: .9; }
+.pj-photo--3 { --x: 32vw; --y: 23vh; --r: -5deg; --depth: 1.2; }
+.pj-photo--4, .pj-photo--5 { width: clamp(110px, min(11vw, 19svh), 180px); }
+.pj-photo--4 { --x: -9vw; --y: -27vh; --r: 3deg; --depth: .6; }
+.pj-photo--5 { --x: 9vw; --y: 29vh; --r: -3deg; --depth: .7; }
 .pj-venue { margin: 14px 0 0; font: italic 400 1.15rem var(--font-display); color: #fff1d6; }
 
 @media (max-width: 700px) {
-  .pj-photo { width: 34vw; }
-  .pj-photo--0 { --x: -22vw; --y: -27vh; }
-  .pj-photo--1 { --x: 23vw; --y: -25vh; }
-  .pj-photo--2 { --x: -23vw; --y: 25vh; }
-  .pj-photo--3 { --x: 22vw; --y: 27vh; }
+  .pj-photo, .pj-photo--4, .pj-photo--5 { width: min(33vw, 16.5svh); }
+  .pj-photo--0 { --x: -27vw; --y: -30vh; }
+  .pj-photo--1 { --x: 27vw; --y: -29vh; }
+  .pj-photo--2 { --x: -28vw; --y: 23vh; }
+  .pj-photo--3 { --x: 28vw; --y: 24vh; }
+  .pj-photo--4 { --x: 1vw; --y: -22vh; }
+  .pj-photo--5 { --x: 0vw; --y: 27vh; }
   .pj-chapter--story .pj-copy--story h2 { font-size: clamp(2.5rem, 11vw, 3.4rem); }
   .pj-venue { font-size: 1rem; margin-top: 10px; }
 }
 
 /* The doorway guide sits just above the chapter rail on phones. */
 @media (max-width: 700px) { .pahadi-journey .scroll-guide { --guide-bottom: calc(74px + env(safe-area-inset-bottom)); width: 96px; } }
+
+/* ---------- Countdown on the opening view ---------- */
+.pj-countdown { --countdown-accent: var(--gold); position: absolute; left: clamp(40px, 6.5vw, 115px); bottom: 7.5%; color: #fff6e2; text-shadow: 0 2px 14px #07130d; transform: translate3d(0, calc(var(--t) * -34px), 0); }
+.pj-chapter--welcome .pj-countdown.is-ready { opacity: var(--v); transition: none; }
+.pj-chapter--welcome .pj-copy { bottom: 23%; }
+@media (max-width: 700px) {
+  .pj-countdown { left: 0; right: 0; bottom: calc(150px + env(safe-area-inset-bottom)); justify-items: center; }
+  .pj-chapter--welcome .pj-copy { bottom: auto; }
+}
+
+/* Doli: the temple falls out of focus behind the family's own gate, so one doorway is not seen on top of another. */
+.pj-chapter--doli::before { content: ""; position: absolute; inset: 0; background: url("/images/concepts/pahadi-porch-soft.webp") center / cover; opacity: var(--v); }
+@media (min-width: 701px) { .pj-countdown .countdown__unit:first-child { width: auto; padding-right: clamp(14px, 1.4vw, 20px); justify-items: start; } }

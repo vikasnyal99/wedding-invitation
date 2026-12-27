@@ -49,7 +49,7 @@ export default function GalleryPage() {
       <p className="gallery__brand">VEDIHO <span>✦</span> INVITATIONS</p>
       <p className="gallery__kicker">Shikha &amp; Vedant · 23–24 February 2027 · Hotel Jwalpa Palace, Rudraprayag</p>
       <h1>Three ways to walk<br /><em>to our village temple.</em></h1>
-      <p className="gallery__lede">One Pahadi wedding, three motion styles. Open each on your phone and scroll — every one is built around the same village temple, the venue, your photographs and your Haldi, Mehendi and Jaimala illustrations.</p>
+      <p className="gallery__lede">One Pahadi wedding, three motion styles. Open each on your phone and scroll — every one counts down to the wedding and is built around the same village temple, the venue, your family gate, your photographs and your Haldi, Mehendi and Jaimala illustrations.</p>
     </header>
     <section className="gallery__list">
       {variants.map((variant) => <article key={variant.id} className={`gallery__card gallery__card--${variant.tone}`}>

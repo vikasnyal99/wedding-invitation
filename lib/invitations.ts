@@ -6,6 +6,8 @@ export type Invitation = {
   template?: "pahadi" | "pahadi-kahani" | "pahadi-raat";
   story?: string;
   dateLabel?: string;
+  /** What the countdown runs to, with its UTC offset. */
+  countdownTo?: string;
   venueLabel?: string;
   events?: { title: string; description: string; detail?: string }[];
 };
@@ -19,6 +21,8 @@ export const previewInvitation: Invitation = {
   template: "pahadi",
   story: "Some stories feel written in the stars. Ours has led us here, and the most beautiful part is sharing what comes next with you.",
   dateLabel: "23–24 February 2027",
+  // The baraat welcome: the first fixed time on the wedding day (the muhurat has no clock time).
+  countdownTo: "2027-02-24T13:00:00+05:30",
   venueLabel: "Hotel Jwalpa Palace, Rudraprayag",
   events: [
     { title: "Haldi", description: "A morning of Haldi with the blessings of our families.", detail: "Tuesday, 23 February · 10:00 AM" },
